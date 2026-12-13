@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Empire of Pips — Confluence Radar</title>
+  <style>
+    :root {
+      --bg: #090c10;
+      --card: #11161f;
+      --card-border: #1e2736;
+      --text: #f1f5f9;
+      --muted: #8b9bb4;
+      --accent: #eab308;
+      --bull: #10b981;
+      --bear: #ef4444;
+      --warn: #f97316;
+      --info: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 16px;
+      line-height: 1.45;
+    }
+    .container { max-width: 540px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--accent);
+    }
+    .brand p { font-size: 0.78rem; color: var(--muted); }
+    .status-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #162032;
+      color: var(--info);
+      border: 1px solid #263854;
+    }
+
+    /* Audio Control Panel */
+    .audio-panel {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .audio-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .audio-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text);
+    }
+    .arm-btn {
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: #272e3b;
+      color: var(--muted);
+      transition: 0.15s;
+    }
+    .arm-btn.armed {
+      background: var(--bull);
+      color: #04130d;
+    }
+    .audio-controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    select, .test-btn {
+      background: #0d121a;
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .test-btn {
+      background: var(--accent);
+      color: #0b0e14;
+      border: none;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .test-btn:active { transform: scale(0.97); }
+    .trigger-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .trigger-badges span {
+      background: #0d121a;
+      border: 1px solid var(--card-border);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    /* Alert Banner */
+    .alert-banner {
+      display: none;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid var(--bear);
+      color: #fecaca;
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .alert-banner.show { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .stop-btn {
+      background: var(--bear);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-weight: 700;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    /* Pair Cards */
+    .grid { display: grid; gap: 12px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .pair-name { font-size: 1.05rem; font-weight: 800; }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 7px;
+      text-transform: uppercase;
+    }
+    .badge.PULL, .badge.REALIGNMENT { background: rgba(16, 185, 129, 0.18); color: var(--bull); border: 1px solid rgba(16, 185, 129, 0.4); }
+    .badge.INVALIDATION { background: rgba(239, 68, 68, 0.18); color: var(--bear); border: 1px solid rgba(239, 68, 68, 0.4); }
+    .badge.SCANNING, .badge.NEUTRAL { background: rgba(139, 155, 180, 0.14); color: var(--muted); border: 1px solid var(--card-border); }
+
+    .tf-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .tf-box {
+      background: #0d121a;
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 6px;
+      text-align: center;
+    }
+    .tf-label { font-size: 0.68rem; color: var(--muted); display: block; }
+    .tf-val { font-size: 0.78rem; font-weight: 700; }
+    .bull { color: var(--bull); }
+    .bear { color: var(--bear); }
+    .neutral { color: var(--muted); }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--muted);
+      border-top: 1px solid var(--card-border);
+      padding-top: 8px;
+    }
+    .footer-note {
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>EMPIRE OF PIPS</h1>
+        <p>SMC Multi-Timeframe Confluence Radar</p>
+      </div>
+      <div class="status-pill" id="syncStatus">LIVE SYNC</div>
+    </header>
+
+    <!-- Sound & Tone Selector -->
+    <section class="audio-panel">
+      <div class="audio-header">
+        <span class="audio-title">🔊 Radar Audio Alarm</span>
+        <button class="arm-btn" id="armBtn" onclick="toggleArm()">TAP TO ARM AUDIO</button>
+      </div>
+      <div class="audio-controls">
+        <select id="toneSelect" onchange="saveTonePreference()">
+          <option value="1">Tone 1: Radar Sonar Ping</option>
+          <option value="2">Tone 2: Institutional Klaxon</option>
+          <option value="3">Tone 3: Triple Liquidity Chime</option>
+          <option value="4">Tone 4: High-Urgency Siren Sweep</option>
+          <option value="5">Tone 5: Heavy Sub Pulse</option>
+        </select>
+        <button class="test-btn" onclick="playSelectedTone()">▶ Test Tone</button>
+      </div>
+      <div class="trigger-badges">
+        <span>Triggers on:</span>
+        <span>⚡ PULL</span>
+        <span>🔄 REALIGNMENT</span>
+        <span>🚨 INVALIDATION</span>
+      </div>
+    </section>
+
+    <!-- Live Alert Banner -->
+    <div class="alert-banner" id="alertBanner">
+      <span id="alertText">Confluence event triggered!</span>
+      <button class="stop-btn" onclick="dismissAlert()">DISMISS</button>
+    </div>
+
+    <!-- Pairs Container -->
+    <main class="grid" id="cardsGrid"></main>
+
+    <p class="footer-note" id="lastUpdated">Checking state.json every 30s...</p>
+  </div>
+
+  <script>
+    const PAIRS = ["XAU/USD", "US30", "ETH/USD", "BTC/USD"];
+    let audioCtx = null;
+    let isArmed = false;
+    let lastEventSignatures = JSON.parse(localStorage.getItem("eop_last_events") || "{}");
+
+    // Load saved tone choice
+    const toneSelect = document.getElementById("toneSelect");
+    const savedTone = localStorage.getItem("eop_selected_tone");
+    if (savedTone) toneSelect.value = savedTone;
+
+    function saveTonePreference() {
+      localStorage.setItem("eop_selected_tone", toneSelect.value);
+    }
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function toggleArm() {
+      ensureAudioContext();
+      isArmed = !isArmed;
+      const btn = document.getElementById("armBtn");
+      if (isArmed) {
+        btn.textContent = "AUDIO ARMED ✓";
+        btn.classList.add("armed");
+        playSelectedTone(); // Confirms mobile audio unlock
+      } else {
+        btn.textContent = "TAP TO ARM AUDIO";
+        btn.classList.remove("armed");
+      }
+    }
+
+    function playToneNode(freq, type, startTime, duration, peakGain = 0.85, slideToFreq = null) {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, startTime);
+      if (slideToFreq) {
+        osc.frequency.exponentialRampToValueAtTime(slideToFreq, startTime + duration);
+      }
+
+      gain.gain.setValueAtTime(0.001, startTime);
+      gain.gain.linearRampToValueAtTime(peakGain, startTime + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + duration + 0.02);
+    }
+
+    function playSelectedTone() {
+      ensureAudioContext();
+      const now = audioCtx.currentTime;
+      const choice = toneSelect.value;
+
+      if (choice === "1") {
+        // Tone 1: Radar Sonar Ping (loud crisp double high ping)
+        playToneNode(1320, "sine", now, 0.28, 0.95);
+        playToneNode(1760, "sine", now + 0.32, 0.38, 0.95);
+        playToneNode(1320, "sine", now + 0.78, 0.28, 0.95);
+        playToneNode(1760, "sine", now + 1.10, 0.45, 0.95);
+      } else if (choice === "2") {
+        // Tone 2: Institutional Klaxon (loud sawtooth two-tone alarm)
+        for (let i = 0; i < 3; i++) {
+          const t = now + i * 0.48;
+          playToneNode(520, "sawtooth", t, 0.20, 0.75);
+          playToneNode(780, "sawtooth", t + 0.22, 0.22, 0.75);
+        }
+      } else if (choice === "3") {
+        // Tone 3: Triple Liquidity Chime (ascending sharp triangle bells)
+        playToneNode(880, "triangle", now, 0.25, 0.95);
+        playToneNode(1108.73, "triangle", now + 0.24, 0.25, 0.95);
+        playToneNode(1318.51, "triangle", now + 0.48, 0.45, 0.95);
+        playToneNode(1760, "triangle", now + 0.78, 0.55, 0.95);
+      } else if (choice === "4") {
+        // Tone 4: High-Urgency Siren Sweep
+        playToneNode(600, "sawtooth", now, 0.55, 0.75, 1650);
+        playToneNode(1650, "sawtooth", now + 0.56, 0.55, 0.75, 620);
+        playToneNode(620, "sawtooth", now + 1.12, 0.60, 0.80, 1800);
+      } else if (choice === "5") {
+        // Tone 5: Heavy Sub Pulse (punchy square/sine double thump)
+        for (let i = 0; i < 4; i++) {
+          const t = now + i * 0.36;
+          playToneNode(190, "square", t, 0.16, 0.80, 95);
+          playToneNode(380, "sine", t, 0.16, 0.90);
+        }
+      }
+    }
+
+    function triggerAlert(pair, status, detail) {
+      const banner = document.getElementById("alertBanner");
+      const text = document.getElementById("alertText");
+      text.textContent = `${pair}: ${status} — ${detail}`;
+      banner.classList.add("show");
+      if (isArmed) {
+        playSelectedTone();
+      }
+    }
+
+    function dismissAlert() {
+      document.getElementById("alertBanner").classList.remove("show");
+    }
+
+    function formatBiasClass(val) {
+      if (!val) return "neutral";
+      const v = String(val).toUpperCase();
+      if (v.includes("BULL") || v.includes("BUY") || v.includes("LONG")) return "bull";
+      if (v.includes("BEAR") || v.includes("SELL") || v.includes("SHORT")) return "bear";
+      return "neutral";
+    }
+
+    function renderCards(data) {
+      const grid = document.getElementById("cardsGrid");
+      grid.innerHTML = "";
+
+      PAIRS.forEach(pair => {
+        const info = (data && data[pair]) || (data && data.pairs && data.pairs[pair]) || {};
+        const rawStatus = (info.status || info.state || info.signal || "SCANNING").toUpperCase();
+        const tfs = info.timeframes || info.tf || {};
+        const d1 = tfs["1day"] || tfs["1D"] || info.d1 || "—";
+        const h4 = tfs["4h"] || tfs["4H"] || info.h4 || "—";
+        const h1 = tfs["1h"] || tfs["1H"] || info.h1 || "—";
+        const m15 = tfs["15min"] || tfs["15m"] || info.m15 || "—";
+        const note = info.note || info.reason || info.message || "Monitoring SMC structure";
+        const updated = info.updatedAt || info.timestamp || "Synced";
+
+        // Check if Pull, Realignment, or Invalidation occurred newly
+        const isTriggerEvent =
+          rawStatus.includes("PULL") ||
+          rawStatus.includes("REALIGN") ||
+          rawStatus.includes("INVALID");
+
+        const signature = `${rawStatus}|${updated}|${note}`;
+        if (isTriggerEvent && lastEventSignatures[pair] !== signature) {
+          lastEventSignatures[pair] = signature;
+          localStorage.setItem("eop_last_events", JSON.stringify(lastEventSignatures));
+          triggerAlert(pair, rawStatus, note);
+        }
+
+        let badgeClass = "SCANNING";
+        if (rawStatus.includes("PULL")) badgeClass = "PULL";
+        else if (rawStatus.includes("REALIGN")) badgeClass = "REALIGNMENT";
+        else if (rawStatus.includes("INVALID")) badgeClass = "INVALIDATION";
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-top">
+            <span class="pair-name">${pair}</span>
+            <span class="badge ${badgeClass}">${rawStatus}</span>
+          </div>
+          <div class="tf-row">
+            <div class="tf-box"><span class="tf-label">1D</span><span class="tf-val ${formatBiasClass(d1)}">${d1}</span></div>
+            <div class="tf-box"><span class="tf-label">4H</span><span class="tf-val ${formatBiasClass(h4)}">${h4}</span></div>
+            <div class="tf-box"><span class="tf-label">1H</span><span class="tf-val ${formatBiasClass(h1)}">${h1}</span></div>
+            <div class="tf-box"><span class="tf-label">15M</span><span class="tf-val ${formatBiasClass(m15)}">${m15}</span></div>
+          </div>
+          <div class="meta">
+            <span>${note}</span>
+            <span>${updated}</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    async function fetchState() {
+      const syncEl = document.getElementById("syncStatus");
+      try {
+        // Cache-busting query so mobile browser always reads fresh state.json
+        const res = await fetch(`./state.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("state.json not found");
+        const data = await res.json();
+        renderCards(data);
+        syncEl.textContent = "LIVE SYNC";
+        document.getElementById("lastUpdated").textContent =
+          `Last checked: ${new Date().toLocaleTimeString()} • Auto-refreshes every 30s`;
+      } catch (err) {
+        renderCards({});
+        syncEl.textContent = "WAITING DATA";
+        document.getElementById("lastUpdated").textContent =
+          "Waiting for first radar.mjs scan to populate state.json...";
+      }
+    }
+
+    fetchState();
+    setInterval(fetchState, 30000);
+  </script>
+</body>
+</html>
