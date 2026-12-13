@@ -1,456 +1,2570 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Empire of Pips — Confluence Radar</title>
-  <style>
-    :root {
-      --bg: #090c10;
-      --card: #11161f;
-      --card-border: #1e2736;
-      --text: #f1f5f9;
-      --muted: #8b9bb4;
-      --accent: #eab308;
-      --bull: #10b981;
-      --bear: #ef4444;
-      --warn: #f97316;
-      --info: #38bdf8;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      padding: 16px;
-      line-height: 1.45;
-    }
-    .container { max-width: 540px; margin: 0 auto; }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--card-border);
-    }
-    .brand h1 {
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      color: var(--accent);
-    }
-    .brand p { font-size: 0.78rem; color: var(--muted); }
-    .status-pill {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #162032;
-      color: var(--info);
-      border: 1px solid #263854;
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Empire of Pips Confluence Radar</title>
+<style>
+:root {
+--bg-obsidian: #090d16;
+--bg-surface: #111827;
+--bg-surface-elevated: #172033;
+--bg-input: #070b12;
+--border-subtle: #1e293b;
+--border-strong: #334155;
+--text-primary: #f8fafc;
+--text-secondary: #cbd5e1;
+--text-muted: #94a3b8;
+--text-dim: #64748b;
+--emerald: #10b981;
+--emerald-bright: #34d399;
+--emerald-bg: rgba(16, 185, 129, 0.14);
+--emerald-border: rgba(52, 211, 153, 0.45);
+--rose: #f43f5e;
+--rose-bright: #fb7185;
+--rose-bg: rgba(244, 63, 94, 0.14);
+--rose-border: rgba(251, 113, 133, 0.45);
+--amber: #f59e0b;
+--amber-bright: #fbbf24;
+--amber-bg: rgba(245, 158, 11, 0.14);
+--amber-border: rgba(251, 191, 36, 0.45);
+--sky: #38bdf8;
+--sky-bg: rgba(56, 189, 248, 0.14);
+--sky-border: rgba(56, 189, 248, 0.45);
+--font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+--font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
 
-    /* Audio Control Panel */
-    .audio-panel {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 16px;
-    }
-    .audio-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-    .audio-title {
-      font-size: 0.85rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--text);
-    }
-    .arm-btn {
-      border: none;
-      border-radius: 8px;
-      padding: 7px 12px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      background: #272e3b;
-      color: var(--muted);
-      transition: 0.15s;
-    }
-    .arm-btn.armed {
-      background: var(--bull);
-      color: #04130d;
-    }
-    .audio-controls {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    select, .test-btn {
-      background: #0d121a;
-      color: var(--text);
-      border: 1px solid var(--card-border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-    .test-btn {
-      background: var(--accent);
-      color: #0b0e14;
-      border: none;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .test-btn:active { transform: scale(0.97); }
-    .trigger-badges {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-    .trigger-badges span {
-      background: #0d121a;
-      border: 1px solid var(--card-border);
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
+*, *::before, *::after {
+box-sizing: border-box;
+-webkit-tap-highlight-color: transparent;
+}
 
-    /* Alert Banner */
-    .alert-banner {
-      display: none;
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid var(--bear);
-      color: #fecaca;
-      padding: 12px 14px;
-      border-radius: 12px;
-      margin-bottom: 14px;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-    .alert-banner.show { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .stop-btn {
-      background: var(--bear);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-weight: 700;
-      font-size: 0.75rem;
-      cursor: pointer;
-    }
+html, body {
+margin: 0;
+padding: 0;
+background-color: var(--bg-obsidian);
+color: var(--text-primary);
+font-family: var(--font-sans);
+line-height: 1.45;
+overflow-x: hidden;
+min-height: 100vh;
+}
 
-    /* Pair Cards */
-    .grid { display: grid; gap: 12px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 14px;
-    }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-    .pair-name { font-size: 1.05rem; font-weight: 800; }
-    .badge {
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 7px;
-      text-transform: uppercase;
-    }
-    .badge.PULL, .badge.REALIGNMENT { background: rgba(16, 185, 129, 0.18); color: var(--bull); border: 1px solid rgba(16, 185, 129, 0.4); }
-    .badge.INVALIDATION { background: rgba(239, 68, 68, 0.18); color: var(--bear); border: 1px solid rgba(239, 68, 68, 0.4); }
-    .badge.SCANNING, .badge.NEUTRAL { background: rgba(139, 155, 180, 0.14); color: var(--muted); border: 1px solid var(--card-border); }
+.font-mono {
+font-family: var(--font-mono);
+}
 
-    .tf-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-    .tf-box {
-      background: #0d121a;
-      border: 1px solid var(--card-border);
-      border-radius: 8px;
-      padding: 6px;
-      text-align: center;
-    }
-    .tf-label { font-size: 0.68rem; color: var(--muted); display: block; }
-    .tf-val { font-size: 0.78rem; font-weight: 700; }
-    .bull { color: var(--bull); }
-    .bear { color: var(--bear); }
-    .neutral { color: var(--muted); }
+.no-scrollbar::-webkit-scrollbar {
+display: none;
+}
+.no-scrollbar {
+-ms-overflow-style: none;
+scrollbar-width: none;
+}
 
-    .meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.75rem;
-      color: var(--muted);
-      border-top: 1px solid var(--card-border);
-      padding-top: 8px;
-    }
-    .footer-note {
-      text-align: center;
-      font-size: 0.74rem;
-      color: var(--muted);
-      margin-top: 16px;
-    }
-  </style>
+.app-shell {
+width: 100%;
+max-width: 480px;
+min-height: 100vh;
+margin: 0 auto;
+background-color: var(--bg-obsidian);
+display: flex;
+flex-direction: column;
+padding-bottom: 40px;
+position: relative;
+}
+
+@media (min-width: 640px) {
+.app-shell {
+border-left: 1px solid var(--border-subtle);
+border-right: 1px solid var(--border-subtle);
+}
+}
+
+.app-header {
+position: sticky;
+top: 0;
+z-index: 30;
+background-color: rgba(9, 13, 22, 0.96);
+border-bottom: 1px solid var(--border-subtle);
+padding: 12px 14px;
+}
+
+.header-row {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+}
+
+.brand-group {
+display: flex;
+align-items: center;
+gap: 10px;
+min-width: 0;
+}
+
+.radar-badge {
+position: relative;
+width: 36px;
+height: 36px;
+border-radius: 12px;
+background: var(--emerald-bg);
+border: 1px solid var(--emerald-border);
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+}
+
+@keyframes radarPing {
+0% { transform: scale(0.8); opacity: 0.8; }
+75%, 100% { transform: scale(2.05); opacity: 0; }
+}
+
+.radar-ping {
+position: absolute;
+width: 14px;
+height: 14px;
+border-radius: 999px;
+background: rgba(52, 211, 153, 0.45);
+animation: radarPing 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.brand-title {
+margin: 0;
+font-size: 13px;
+font-weight: 700;
+color: var(--text-primary);
+letter-spacing: -0.01em;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+.brand-sub {
+margin: 1px 0 0;
+font-size: 11px;
+font-family: var(--font-mono);
+color: var(--text-muted);
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+.header-actions {
+display: flex;
+align-items: center;
+gap: 6px;
+flex-shrink: 0;
+}
+
+.icon-btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 5px;
+min-height: 36px;
+padding: 0 10px;
+border-radius: 12px;
+background: var(--bg-surface);
+border: 1px solid var(--border-subtle);
+color: var(--text-secondary);
+font-size: 12px;
+font-weight: 600;
+cursor: pointer;
+position: relative;
+transition: background-color 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+}
+
+.icon-btn:hover {
+background: var(--bg-surface-elevated);
+border-color: var(--border-strong);
+}
+
+.icon-btn:active {
+transform: scale(0.96);
+}
+
+.icon-btn.sim-active {
+background: var(--amber-bg);
+border-color: var(--amber-border);
+color: var(--amber-bright);
+}
+
+.icon-btn.armed {
+background: var(--emerald-bg);
+border-color: var(--emerald-border);
+color: var(--emerald-bright);
+}
+
+.tg-dot {
+position: absolute;
+top: 6px;
+right: 6px;
+width: 7px;
+height: 7px;
+border-radius: 999px;
+background: var(--emerald-bright);
+}
+
+@keyframes spinAnim {
+to { transform: rotate(360deg); }
+}
+
+.spinning {
+animation: spinAnim 0.8s linear infinite;
+}
+
+.sim-banner {
+margin-top: 10px;
+padding: 8px 10px;
+border-radius: 12px;
+background: var(--amber-bg);
+border: 1px solid var(--amber-border);
+color: #fde68a;
+font-size: 11px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+}
+
+.sim-banner button {
+background: transparent;
+border: none;
+color: var(--amber-bright);
+font-weight: 700;
+font-size: 11px;
+text-decoration: underline;
+cursor: pointer;
+flex-shrink: 0;
+}
+
+.controls-section {
+padding: 12px 14px 6px;
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+.quick-row {
+display: flex;
+align-items: center;
+gap: 6px;
+overflow-x: auto;
+padding-bottom: 2px;
+}
+
+.quick-label {
+font-size: 10px;
+font-weight: 700;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+color: var(--text-dim);
+flex-shrink: 0;
+margin-right: 2px;
+}
+
+.quick-chip {
+padding: 6px 10px;
+border-radius: 10px;
+background: var(--bg-surface);
+border: 1px solid var(--border-subtle);
+color: var(--text-secondary);
+font-family: var(--font-mono);
+font-size: 11px;
+font-weight: 600;
+cursor: pointer;
+flex-shrink: 0;
+transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.quick-chip:hover {
+background: var(--bg-surface-elevated);
+color: var(--text-primary);
+}
+
+.quick-chip:active {
+transform: scale(0.96);
+}
+
+.add-form {
+display: flex;
+gap: 8px;
+}
+
+.text-input, .select-input {
+width: 100%;
+min-height: 40px;
+padding: 8px 12px;
+border-radius: 12px;
+background: var(--bg-input);
+border: 1px solid var(--border-subtle);
+color: var(--text-primary);
+font-size: 12px;
+outline: none;
+transition: border-color 0.15s ease;
+}
+
+.text-input:focus, .select-input:focus {
+border-color: var(--emerald-bright);
+}
+
+.text-input::placeholder {
+color: var(--text-dim);
+}
+
+.add-btn {
+min-height: 40px;
+padding: 0 14px;
+border-radius: 12px;
+background: var(--emerald);
+border: none;
+color: #052e16;
+font-size: 12px;
+font-weight: 700;
+display: inline-flex;
+align-items: center;
+gap: 4px;
+cursor: pointer;
+flex-shrink: 0;
+transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.add-btn:hover {
+background: var(--emerald-bright);
+}
+
+.add-btn:active {
+transform: scale(0.96);
+}
+
+.cards-container {
+padding: 6px 14px;
+display: flex;
+flex-direction: column;
+gap: 12px;
+flex: 1;
+}
+
+.pair-card {
+background: var(--bg-surface);
+border: 1px solid var(--border-subtle);
+border-radius: 18px;
+padding: 14px;
+display: flex;
+flex-direction: column;
+gap: 11px;
+transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@keyframes alignedCardPulse {
+0%, 100% { box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.45), 0 0 22px rgba(16, 185, 129, 0.18); }
+50% { box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.85), 0 0 30px rgba(16, 185, 129, 0.34); }
+}
+
+.pair-card.is-aligned {
+border-color: var(--emerald-bright);
+animation: alignedCardPulse 2.2s ease-in-out infinite;
+}
+
+.card-top {
+display: flex;
+align-items: flex-start;
+justify-content: space-between;
+gap: 8px;
+}
+
+.symbol-row {
+display: flex;
+align-items: center;
+gap: 7px;
+flex-wrap: wrap;
+}
+
+.symbol-title {
+margin: 0;
+font-size: 16px;
+font-weight: 700;
+font-family: var(--font-mono);
+color: var(--text-primary);
+}
+
+.price-row {
+margin-top: 3px;
+display: flex;
+align-items: center;
+gap: 6px;
+font-size: 12px;
+font-family: var(--font-mono);
+color: var(--text-secondary);
+}
+
+.status-pill {
+display: inline-flex;
+align-items: center;
+gap: 5px;
+padding: 3px 9px;
+border-radius: 999px;
+font-size: 10px;
+font-weight: 700;
+letter-spacing: 0.04em;
+text-transform: uppercase;
+}
+
+.status-aligned {
+background: var(--emerald-bg);
+border: 1px solid var(--emerald-bright);
+color: var(--emerald-bright);
+box-shadow: 0 0 14px rgba(16, 185, 129, 0.45);
+}
+
+.status-aligned .live-dot {
+width: 6px;
+height: 6px;
+border-radius: 999px;
+background: var(--emerald-bright);
+}
+
+.status-pullback {
+background: var(--sky-bg);
+border: 1px solid var(--sky-border);
+color: var(--sky);
+}
+
+.status-waiting {
+background: rgba(148, 163, 184, 0.12);
+border: 1px solid rgba(148, 163, 184, 0.25);
+color: var(--text-muted);
+}
+
+.status-invalidated {
+background: var(--amber-bg);
+border: 1px solid var(--amber-border);
+color: var(--amber-bright);
+}
+
+.card-right-controls {
+display: flex;
+align-items: center;
+gap: 8px;
+flex-shrink: 0;
+}
+
+.switch-btn {
+width: 44px;
+height: 24px;
+border-radius: 999px;
+border: 2px solid transparent;
+padding: 0;
+cursor: pointer;
+position: relative;
+transition: background-color 0.2s ease;
+}
+
+.switch-btn.on {
+background: var(--emerald);
+}
+
+.switch-btn.off {
+background: #334155;
+}
+
+.switch-knob {
+width: 18px;
+height: 18px;
+border-radius: 999px;
+background: #ffffff;
+position: absolute;
+top: 1px;
+left: 1px;
+transition: transform 0.2s ease;
+}
+
+.switch-btn.on .switch-knob {
+transform: translateX(20px);
+}
+
+.delete-btn {
+width: 30px;
+height: 30px;
+border-radius: 9px;
+background: transparent;
+border: none;
+color: var(--text-muted);
+display: inline-flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.delete-btn:hover {
+background: var(--rose-bg);
+color: var(--rose-bright);
+}
+
+.card-selectors {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 8px;
+}
+
+.mode-switch {
+display: grid;
+grid-template-columns: 1fr 1fr;
+background: var(--bg-input);
+border: 1px solid var(--border-subtle);
+border-radius: 12px;
+padding: 3px;
+gap: 3px;
+}
+
+.mode-btn {
+border: none;
+border-radius: 9px;
+background: transparent;
+color: var(--text-muted);
+font-size: 11px;
+font-weight: 600;
+padding: 6px 4px;
+cursor: pointer;
+transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.mode-btn.active {
+background: var(--bg-surface-elevated);
+color: var(--emerald-bright);
+}
+
+.telemetry-box {
+background: var(--bg-input);
+border: 1px solid var(--border-subtle);
+border-radius: 12px;
+padding: 10px 12px;
+display: flex;
+flex-direction: column;
+gap: 7px;
+}
+
+.telemetry-row {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+font-size: 12px;
+}
+
+.telemetry-row + .telemetry-row {
+padding-top: 7px;
+border-top: 1px solid rgba(30, 41, 59, 0.75);
+}
+
+.telemetry-label {
+font-size: 11px;
+color: var(--text-muted);
+}
+
+.telemetry-right {
+display: flex;
+align-items: center;
+gap: 6px;
+flex-wrap: wrap;
+justify-content: flex-end;
+}
+
+.persist-tag {
+padding: 2px 6px;
+border-radius: 6px;
+font-family: var(--font-mono);
+font-size: 10px;
+font-weight: 700;
+background: var(--amber-bg);
+border: 1px solid var(--amber-border);
+color: var(--amber-bright);
+}
+
+.anchor-tag {
+padding: 2px 6px;
+border-radius: 6px;
+font-family: var(--font-mono);
+font-size: 10px;
+font-weight: 600;
+background: rgba(148, 163, 184, 0.12);
+color: var(--text-muted);
+}
+
+.bull-text { color: var(--emerald-bright); font-weight: 700; font-family: var(--font-mono); }
+.bear-text { color: var(--rose-bright); font-weight: 700; font-family: var(--font-mono); }
+.sky-text { color: var(--sky); font-weight: 700; font-family: var(--font-mono); }
+.muted-text { color: var(--text-dim); font-family: var(--font-mono); font-size: 11px; }
+
+.sim-panel {
+border-top: 1px solid var(--amber-border);
+padding-top: 10px;
+display: flex;
+flex-direction: column;
+gap: 6px;
+}
+
+.sim-title {
+font-size: 10px;
+font-weight: 700;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+color: var(--amber-bright);
+}
+
+.sim-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 6px;
+}
+
+.sim-action {
+border-radius: 9px;
+padding: 7px 9px;
+font-size: 11px;
+font-weight: 600;
+text-align: left;
+cursor: pointer;
+transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.sim-action:active {
+transform: scale(0.98);
+}
+
+.sim-action.span-2 {
+grid-column: 1 / -1;
+}
+
+.sim-bull {
+background: var(--emerald-bg);
+border: 1px solid var(--emerald-border);
+color: var(--emerald-bright);
+}
+
+.sim-bear {
+background: var(--rose-bg);
+border: 1px solid var(--rose-border);
+color: var(--rose-bright);
+}
+
+.sim-persist {
+background: var(--amber-bg);
+border: 1px solid var(--amber-border);
+color: #fde68a;
+}
+
+.sim-pullback {
+background: var(--sky-bg);
+border: 1px solid var(--sky-border);
+color: var(--sky);
+}
+
+.sim-align {
+background: rgba(16, 185, 129, 0.22);
+border: 1px solid var(--emerald-bright);
+color: #ecfdf5;
+font-weight: 700;
+}
+
+.log-section {
+padding: 10px 14px 0;
+}
+
+.log-box {
+background: var(--bg-surface);
+border: 1px solid var(--border-subtle);
+border-radius: 18px;
+overflow: hidden;
+}
+
+.log-header {
+padding: 10px 14px;
+border-bottom: 1px solid var(--border-subtle);
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+}
+
+.log-header-left {
+display: flex;
+align-items: center;
+gap: 7px;
+}
+
+.log-heading {
+font-size: 11px;
+font-weight: 700;
+letter-spacing: 0.05em;
+text-transform: uppercase;
+color: var(--text-secondary);
+}
+
+.log-count {
+padding: 1px 7px;
+border-radius: 999px;
+background: var(--bg-surface-elevated);
+font-family: var(--font-mono);
+font-size: 10px;
+color: var(--text-secondary);
+}
+
+.clear-btn {
+padding: 4px 10px;
+border-radius: 8px;
+background: var(--bg-surface-elevated);
+border: none;
+color: var(--text-muted);
+font-size: 11px;
+font-weight: 600;
+cursor: pointer;
+}
+
+.clear-btn:hover {
+background: var(--rose-bg);
+color: var(--rose-bright);
+}
+
+.log-list {
+max-height: 220px;
+overflow-y: auto;
+}
+
+.log-item {
+padding: 8px 14px;
+display: flex;
+align-items: flex-start;
+gap: 9px;
+font-size: 11px;
+}
+
+.log-item + .log-item {
+border-top: 1px solid rgba(30, 41, 59, 0.65);
+}
+
+.log-time {
+font-family: var(--font-mono);
+font-size: 10px;
+color: var(--text-dim);
+flex-shrink: 0;
+margin-top: 1px;
+}
+
+.log-tag {
+padding: 1px 6px;
+border-radius: 5px;
+font-family: var(--font-mono);
+font-size: 9px;
+font-weight: 700;
+text-transform: uppercase;
+}
+
+.modal-backdrop {
+position: fixed;
+inset: 0;
+z-index: 40;
+background: rgba(0, 0, 0, 0.78);
+display: none;
+align-items: flex-end;
+justify-content: center;
+}
+
+.modal-backdrop.open {
+display: flex;
+}
+
+@media (min-width: 640px) {
+.modal-backdrop.open {
+align-items: center;
+padding: 16px;
+}
+}
+
+.modal-sheet {
+width: 100%;
+max-width: 480px;
+max-height: 90vh;
+overflow-y: auto;
+background: var(--bg-surface);
+border-top: 1px solid var(--border-strong);
+border-radius: 22px 22px 0 0;
+padding: 18px;
+display: flex;
+flex-direction: column;
+gap: 14px;
+}
+
+@media (min-width: 640px) {
+.modal-sheet {
+border: 1px solid var(--border-strong);
+border-radius: 20px;
+}
+}
+
+.modal-head {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding-bottom: 10px;
+border-bottom: 1px solid var(--border-subtle);
+}
+
+.modal-title {
+margin: 0;
+font-size: 14px;
+font-weight: 700;
+color: var(--text-primary);
+}
+
+.field-group {
+display: flex;
+flex-direction: column;
+gap: 5px;
+}
+
+.field-label {
+font-size: 12px;
+font-weight: 600;
+color: var(--text-secondary);
+}
+
+.field-hint {
+font-size: 11px;
+color: var(--text-dim);
+margin: 0;
+}
+
+.field-row-2 {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 10px;
+align-items: end;
+}
+
+.audio-box {
+background: var(--bg-input);
+border: 1px solid var(--border-subtle);
+border-radius: 14px;
+padding: 12px;
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+.audio-top {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+}
+
+.audio-controls {
+display: grid;
+grid-template-columns: 1fr auto;
+gap: 8px;
+align-items: center;
+}
+
+.test-tone-btn {
+min-height: 40px;
+padding: 0 12px;
+border-radius: 12px;
+background: var(--amber-bg);
+border: 1px solid var(--amber-border);
+color: var(--amber-bright);
+font-size: 12px;
+font-weight: 700;
+cursor: pointer;
+white-space: nowrap;
+}
+
+.arm-audio-btn {
+min-height: 32px;
+padding: 0 10px;
+border-radius: 9px;
+background: var(--bg-surface-elevated);
+border: 1px solid var(--border-strong);
+color: var(--text-secondary);
+font-size: 11px;
+font-weight: 700;
+cursor: pointer;
+}
+
+.arm-audio-btn.armed {
+background: var(--emerald-bg);
+border-color: var(--emerald-border);
+color: var(--emerald-bright);
+}
+
+.btn-sky {
+min-height: 40px;
+padding: 0 12px;
+border-radius: 12px;
+background: var(--sky-bg);
+border: 1px solid var(--sky-border);
+color: var(--sky);
+font-size: 12px;
+font-weight: 700;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 6px;
+cursor: pointer;
+width: 100%;
+}
+
+.modal-footer {
+display: flex;
+gap: 8px;
+padding-top: 10px;
+border-top: 1px solid var(--border-subtle);
+}
+
+.btn-secondary {
+flex: 1;
+min-height: 42px;
+border-radius: 12px;
+background: var(--bg-surface-elevated);
+border: 1px solid var(--border-subtle);
+color: var(--text-secondary);
+font-size: 12px;
+font-weight: 700;
+cursor: pointer;
+}
+
+.btn-primary {
+flex: 1;
+min-height: 42px;
+border-radius: 12px;
+background: var(--emerald);
+border: none;
+color: #052e16;
+font-size: 12px;
+font-weight: 700;
+cursor: pointer;
+}
+
+.toast-wrap {
+position: fixed;
+top: 12px;
+left: 50%;
+transform: translate(-50%, -18px);
+z-index: 50;
+width: 92%;
+max-width: 440px;
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast-wrap.visible {
+opacity: 1;
+transform: translate(-50%, 0);
+}
+
+.toast-box {
+background: var(--bg-surface-elevated);
+border: 1px solid var(--border-strong);
+border-radius: 12px;
+padding: 10px 12px;
+font-size: 12px;
+font-weight: 600;
+color: var(--text-primary);
+display: flex;
+align-items: center;
+gap: 8px;
+box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+}
+</style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">
-        <h1>EMPIRE OF PIPS</h1>
-        <p>SMC Multi-Timeframe Confluence Radar</p>
-      </div>
-      <div class="status-pill" id="syncStatus">LIVE SYNC</div>
-    </header>
+<div id="app" class="app-shell">
+<div id="toastWrap" class="toast-wrap" role="status" aria-live="polite">
+<div id="toastBox" class="toast-box">
+<span id="toastIcon"></span>
+<span id="toastMessage"></span>
+</div>
+</div>
 
-    <!-- Sound & Tone Selector -->
-    <section class="audio-panel">
-      <div class="audio-header">
-        <span class="audio-title">🔊 Radar Audio Alarm</span>
-        <button class="arm-btn" id="armBtn" onclick="toggleArm()">TAP TO ARM AUDIO</button>
-      </div>
-      <div class="audio-controls">
-        <select id="toneSelect" onchange="saveTonePreference()">
-          <option value="1">Tone 1: Radar Sonar Ping</option>
-          <option value="2">Tone 2: Institutional Klaxon</option>
-          <option value="3">Tone 3: Triple Liquidity Chime</option>
-          <option value="4">Tone 4: High-Urgency Siren Sweep</option>
-          <option value="5">Tone 5: Heavy Sub Pulse</option>
-        </select>
-        <button class="test-btn" onclick="playSelectedTone()">▶ Test Tone</button>
-      </div>
-      <div class="trigger-badges">
-        <span>Triggers on:</span>
-        <span>⚡ PULL</span>
-        <span>🔄 REALIGNMENT</span>
-        <span>🚨 INVALIDATION</span>
-      </div>
-    </section>
+<header class="app-header">
+<div class="header-row">
+<div class="brand-group">
+<div class="radar-badge" aria-hidden="true">
+<span class="radar-ping"></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"></path>
+<path d="M4 6h.01"></path>
+<path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"></path>
+<path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"></path>
+<path d="M12 18h.01"></path>
+<path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"></path>
+<circle cx="12" cy="12" r="2"></circle>
+<path d="m13.41 10.59 5.66-5.66"></path>
+</svg>
+</div>
+<div style="min-width: 0;">
+<h1 class="brand-title">Empire of Pips Confluence Radar</h1>
+<p id="headerSub" class="brand-sub">Persistent HTF/LTF Bias Engine</p>
+</div>
+</div>
 
-    <!-- Live Alert Banner -->
-    <div class="alert-banner" id="alertBanner">
-      <span id="alertText">Confluence event triggered!</span>
-      <button class="stop-btn" onclick="dismissAlert()">DISMISS</button>
-    </div>
+<div class="header-actions">
+<button type="button" id="headerAudioBtn" class="icon-btn" onclick="radarApp.armAudio(true)" title="Arm Audio Alarm" aria-label="Arm Audio Alarm">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+</svg>
+<span id="headerAudioLabel">Arm</span>
+</button>
 
-    <!-- Pairs Container -->
-    <main class="grid" id="cardsGrid"></main>
+<button type="button" class="icon-btn" onclick="radarApp.refreshNow(true)" title="Refresh Now" aria-label="Refresh Now">
+<svg id="refreshIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+<path d="M21 3v5h-5"></path>
+<path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+<path d="M8 16H3v5"></path>
+</svg>
+</button>
 
-    <p class="footer-note" id="lastUpdated">Checking state.json every 30s...</p>
-  </div>
+<button type="button" id="simToggleBtn" class="icon-btn" onclick="radarApp.toggleSimMode()" title="Scenario Simulator">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"></path>
+<path d="M8.5 2h7"></path>
+<path d="M7 16h10"></path>
+</svg>
+<span>Sim</span>
+</button>
 
-  <script>
-    const PAIRS = ["XAU/USD", "US30", "ETH/USD", "BTC/USD"];
-    let audioCtx = null;
-    let isArmed = false;
-    let lastEventSignatures = JSON.parse(localStorage.getItem("eop_last_events") || "{}");
+<button type="button" class="icon-btn" onclick="radarApp.toggleSettingsModal(true)" title="Settings" aria-label="Settings">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+<circle cx="12" cy="12" r="3"></circle>
+</svg>
+<span id="tgStatusDot" class="tg-dot" style="display:none;"></span>
+</button>
+</div>
+</div>
 
-    // Load saved tone choice
-    const toneSelect = document.getElementById("toneSelect");
-    const savedTone = localStorage.getItem("eop_selected_tone");
-    if (savedTone) toneSelect.value = savedTone;
+<div id="simBanner" class="sim-banner" style="display:none;">
+<span><strong>Simulator Mode:</strong> Test HTF closes, multi-day bias carry-over, LTF pullbacks, breakouts &amp; invalidations.</span>
+<button type="button" onclick="radarApp.toggleSimMode()">Close</button>
+</div>
+</header>
 
-    function saveTonePreference() {
-      localStorage.setItem("eop_selected_tone", toneSelect.value);
-    }
+<div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+<div class="modal-sheet">
+<div class="modal-head">
+<h2 id="settingsModalTitle" class="modal-title">Settings — Audio, Twelve Data &amp; Telegram</h2>
+<button type="button" class="delete-btn" onclick="radarApp.toggleSettingsModal(false)" aria-label="Close Settings">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M18 6 6 18"></path>
+<path d="m6 6 12 12"></path>
+</svg>
+</button>
+</div>
 
-    function ensureAudioContext() {
-      if (!audioCtx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AudioContext();
-      }
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
-    }
+<div class="audio-box">
+<div class="audio-top">
+<span class="field-label">Web Audio Radar Tone</span>
+<button type="button" id="modalArmAudioBtn" class="arm-audio-btn" onclick="radarApp.armAudio(true)">Tap to Arm Audio</button>
+</div>
+<div class="audio-controls">
+<select id="soundToneSelect" class="select-input" onchange="radarApp.onToneChange(this.value)" aria-label="Select alert tone">
+<option value="1">Tone 1: Radar Sonar Ping</option>
+<option value="2">Tone 2: Institutional Klaxon</option>
+<option value="3">Tone 3: Triple Liquidity Chime</option>
+<option value="4">Tone 4: High-Urgency Siren Sweep</option>
+<option value="5">Tone 5: Heavy Sub Pulse</option>
+</select>
+<button type="button" class="test-tone-btn" onclick="radarApp.testTone()">▶ Test Tone</button>
+</div>
+<label style="display:flex; align-items:center; gap:8px; font-size:11px; color:var(--text-secondary); cursor:pointer;">
+<input id="soundEnabledCheckbox" type="checkbox" onchange="radarApp.onSoundToggle(this.checked)" style="accent-color:#10b981; width:15px; height:15px;" />
+<span>Play alarm tone automatically on ALIGNED &amp; INVALIDATED</span>
+</label>
+</div>
 
-    function toggleArm() {
-      ensureAudioContext();
-      isArmed = !isArmed;
-      const btn = document.getElementById("armBtn");
-      if (isArmed) {
-        btn.textContent = "AUDIO ARMED ✓";
-        btn.classList.add("armed");
-        playSelectedTone(); // Confirms mobile audio unlock
-      } else {
-        btn.textContent = "TAP TO ARM AUDIO";
-        btn.classList.remove("armed");
-      }
-    }
+<div class="field-group">
+<label for="apiKeyInput" class="field-label">Twelve Data API Key</label>
+<input id="apiKeyInput" type="password" class="text-input font-mono" placeholder="Paste Twelve Data API key..." />
+<p class="field-hint">Used on Refresh Now or Auto-Poll to fetch live HTF/LTF candles and re-verify closed candle direction.</p>
+</div>
 
-    function playToneNode(freq, type, startTime, duration, peakGain = 0.85, slideToFreq = null) {
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, startTime);
-      if (slideToFreq) {
-        osc.frequency.exponentialRampToValueAtTime(slideToFreq, startTime + duration);
-      }
+<div class="field-group">
+<label for="tgTokenInput" class="field-label">Telegram Bot Token</label>
+<input id="tgTokenInput" type="password" class="text-input font-mono" placeholder="123456789:AAExampleBotToken..." />
+</div>
 
-      gain.gain.setValueAtTime(0.001, startTime);
-      gain.gain.linearRampToValueAtTime(peakGain, startTime + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+<div class="field-group">
+<label for="tgChatIdInput" class="field-label">Telegram Chat ID</label>
+<input id="tgChatIdInput" type="text" class="text-input font-mono" placeholder="-1001234567890 or 123456789" />
+</div>
 
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(startTime);
-      osc.stop(startTime + duration + 0.02);
-    }
+<div class="field-row-2">
+<div class="field-group">
+<label for="pollSecInput" class="field-label">Polling Interval (Seconds)</label>
+<input id="pollSecInput" type="number" min="0" max="86400" step="10" class="text-input font-mono" placeholder="0 = Off" />
+<p class="field-hint">0 = manual refresh only.</p>
+</div>
 
-    function playSelectedTone() {
-      ensureAudioContext();
-      const now = audioCtx.currentTime;
-      const choice = toneSelect.value;
+<div class="field-group">
+<button type="button" class="btn-sky" onclick="radarApp.sendTestAlert()">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="m22 2-7 20-4-9-9-4Z"></path>
+<path d="M22 2 11 13"></path>
+</svg>
+<span>Test Alert</span>
+</button>
+</div>
+</div>
 
-      if (choice === "1") {
-        // Tone 1: Radar Sonar Ping (loud crisp double high ping)
-        playToneNode(1320, "sine", now, 0.28, 0.95);
-        playToneNode(1760, "sine", now + 0.32, 0.38, 0.95);
-        playToneNode(1320, "sine", now + 0.78, 0.28, 0.95);
-        playToneNode(1760, "sine", now + 1.10, 0.45, 0.95);
-      } else if (choice === "2") {
-        // Tone 2: Institutional Klaxon (loud sawtooth two-tone alarm)
-        for (let i = 0; i < 3; i++) {
-          const t = now + i * 0.48;
-          playToneNode(520, "sawtooth", t, 0.20, 0.75);
-          playToneNode(780, "sawtooth", t + 0.22, 0.22, 0.75);
-        }
-      } else if (choice === "3") {
-        // Tone 3: Triple Liquidity Chime (ascending sharp triangle bells)
-        playToneNode(880, "triangle", now, 0.25, 0.95);
-        playToneNode(1108.73, "triangle", now + 0.24, 0.25, 0.95);
-        playToneNode(1318.51, "triangle", now + 0.48, 0.45, 0.95);
-        playToneNode(1760, "triangle", now + 0.78, 0.55, 0.95);
-      } else if (choice === "4") {
-        // Tone 4: High-Urgency Siren Sweep
-        playToneNode(600, "sawtooth", now, 0.55, 0.75, 1650);
-        playToneNode(1650, "sawtooth", now + 0.56, 0.55, 0.75, 620);
-        playToneNode(620, "sawtooth", now + 1.12, 0.60, 0.80, 1800);
-      } else if (choice === "5") {
-        // Tone 5: Heavy Sub Pulse (punchy square/sine double thump)
-        for (let i = 0; i < 4; i++) {
-          const t = now + i * 0.36;
-          playToneNode(190, "square", t, 0.16, 0.80, 95);
-          playToneNode(380, "sine", t, 0.16, 0.90);
-        }
-      }
-    }
+<div class="modal-footer">
+<button type="button" class="btn-secondary" onclick="radarApp.refreshNow(true)">Refresh Now</button>
+<button type="button" class="btn-primary" onclick="radarApp.saveSettings()">Save Settings</button>
+</div>
+</div>
+</div>
 
-    function triggerAlert(pair, status, detail) {
-      const banner = document.getElementById("alertBanner");
-      const text = document.getElementById("alertText");
-      text.textContent = `${pair}: ${status} — ${detail}`;
-      banner.classList.add("show");
-      if (isArmed) {
-        playSelectedTone();
-      }
-    }
+<section class="controls-section">
+<div class="quick-row no-scrollbar">
+<span class="quick-label">Quick</span>
+<button type="button" class="quick-chip" onclick="radarApp.addPair('XAU/USD')">+ XAU/USD</button>
+<button type="button" class="quick-chip" onclick="radarApp.addPair('US30')">+ US30</button>
+<button type="button" class="quick-chip" onclick="radarApp.addPair('ETH/USD')">+ ETH/USD</button>
+<button type="button" class="quick-chip" onclick="radarApp.addPair('BTC/USD')">+ BTC/USD</button>
+<button type="button" class="quick-chip" onclick="radarApp.addPair('EUR/USD')">+ EUR/USD</button>
+<button type="button" class="quick-chip" onclick="radarApp.addPair('GBP/JPY')">+ GBP/JPY</button>
+</div>
 
-    function dismissAlert() {
-      document.getElementById("alertBanner").classList.remove("show");
-    }
+<form class="add-form" onsubmit="event.preventDefault(); radarApp.handleAddCustomPair();">
+<input id="customPairInput" type="text" class="text-input font-mono" placeholder="Custom pair (e.g. NAS100, AUD/USD)..." style="text-transform: uppercase;" />
+<button type="submit" class="add-btn">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 12h14"></path>
+<path d="M12 5v14"></path>
+</svg>
+<span>Add</span>
+</button>
+</form>
+</section>
 
-    function formatBiasClass(val) {
-      if (!val) return "neutral";
-      const v = String(val).toUpperCase();
-      if (v.includes("BULL") || v.includes("BUY") || v.includes("LONG")) return "bull";
-      if (v.includes("BEAR") || v.includes("SELL") || v.includes("SHORT")) return "bear";
-      return "neutral";
-    }
+<main id="cardsContainer" class="cards-container"></main>
 
-    function renderCards(data) {
-      const grid = document.getElementById("cardsGrid");
-      grid.innerHTML = "";
+<section class="log-section">
+<div class="log-box">
+<div class="log-header">
+<div class="log-header-left">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<polyline points="4 17 10 11 4 5"></polyline>
+<line x1="12" x2="20" y1="19" y2="19"></line>
+</svg>
+<span class="log-heading">Radar Activity &amp; Bias Log</span>
+<span id="logCountBadge" class="log-count">0</span>
+</div>
+<button type="button" class="clear-btn" onclick="radarApp.clearLogs()">Clear</button>
+</div>
+<div id="logList" class="log-list"></div>
+</div>
+</section>
+</div>
 
-      PAIRS.forEach(pair => {
-        const info = (data && data[pair]) || (data && data.pairs && data.pairs[pair]) || {};
-        const rawStatus = (info.status || info.state || info.signal || "SCANNING").toUpperCase();
-        const tfs = info.timeframes || info.tf || {};
-        const d1 = tfs["1day"] || tfs["1D"] || info.d1 || "—";
-        const h4 = tfs["4h"] || tfs["4H"] || info.h4 || "—";
-        const h1 = tfs["1h"] || tfs["1H"] || info.h1 || "—";
-        const m15 = tfs["15min"] || tfs["15m"] || info.m15 || "—";
-        const note = info.note || info.reason || info.message || "Monitoring SMC structure";
-        const updated = info.updatedAt || info.timestamp || "Synced";
+<script>
+class SafeStorage {
+constructor() {
+this.memoryStore = new Map();
+this.isLocalStorageUsable = this.detectLocalStorage();
+}
 
-        // Check if Pull, Realignment, or Invalidation occurred newly
-        const isTriggerEvent =
-          rawStatus.includes("PULL") ||
-          rawStatus.includes("REALIGN") ||
-          rawStatus.includes("INVALID");
+detectLocalStorage() {
+try {
+const probe = '__eop_radar_probe__';
+window.localStorage.setItem(probe, 'ok');
+window.localStorage.removeItem(probe);
+return true;
+} catch (_err) {
+return false;
+}
+}
 
-        const signature = `${rawStatus}|${updated}|${note}`;
-        if (isTriggerEvent && lastEventSignatures[pair] !== signature) {
-          lastEventSignatures[pair] = signature;
-          localStorage.setItem("eop_last_events", JSON.stringify(lastEventSignatures));
-          triggerAlert(pair, rawStatus, note);
-        }
+getItem(key) {
+if (this.isLocalStorageUsable) {
+try {
+return window.localStorage.getItem(key);
+} catch (_err) {
+this.isLocalStorageUsable = false;
+}
+}
+return this.memoryStore.has(key) ? this.memoryStore.get(key) : null;
+}
 
-        let badgeClass = "SCANNING";
-        if (rawStatus.includes("PULL")) badgeClass = "PULL";
-        else if (rawStatus.includes("REALIGN")) badgeClass = "REALIGNMENT";
-        else if (rawStatus.includes("INVALID")) badgeClass = "INVALIDATION";
+setItem(key, value) {
+const serialized = String(value);
+this.memoryStore.set(key, serialized);
+if (this.isLocalStorageUsable) {
+try {
+window.localStorage.setItem(key, serialized);
+} catch (_err) {
+this.isLocalStorageUsable = false;
+}
+}
+}
+}
 
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <div class="card-top">
-            <span class="pair-name">${pair}</span>
-            <span class="badge ${badgeClass}">${rawStatus}</span>
-          </div>
-          <div class="tf-row">
-            <div class="tf-box"><span class="tf-label">1D</span><span class="tf-val ${formatBiasClass(d1)}">${d1}</span></div>
-            <div class="tf-box"><span class="tf-label">4H</span><span class="tf-val ${formatBiasClass(h4)}">${h4}</span></div>
-            <div class="tf-box"><span class="tf-label">1H</span><span class="tf-val ${formatBiasClass(h1)}">${h1}</span></div>
-            <div class="tf-box"><span class="tf-label">15M</span><span class="tf-val ${formatBiasClass(m15)}">${m15}</span></div>
-          </div>
-          <div class="meta">
-            <span>${note}</span>
-            <span>${updated}</span>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
+class WebAudioAlarmEngine {
+constructor() {
+this.ctx = null;
+this.armed = false;
+}
 
-    async function fetchState() {
-      const syncEl = document.getElementById("syncStatus");
-      try {
-        // Cache-busting query so mobile browser always reads fresh state.json
-        const res = await fetch(`./state.json?t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) throw new Error("state.json not found");
-        const data = await res.json();
-        renderCards(data);
-        syncEl.textContent = "LIVE SYNC";
-        document.getElementById("lastUpdated").textContent =
-          `Last checked: ${new Date().toLocaleTimeString()} • Auto-refreshes every 30s`;
-      } catch (err) {
-        renderCards({});
-        syncEl.textContent = "WAITING DATA";
-        document.getElementById("lastUpdated").textContent =
-          "Waiting for first radar.mjs scan to populate state.json...";
-      }
-    }
+unlock() {
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+if (!AudioCtx) return false;
+if (!this.ctx) {
+this.ctx = new AudioCtx();
+}
+if (this.ctx.state === 'suspended') {
+this.ctx.resume().catch(() => {});
+}
+try {
+const buf = this.ctx.createBuffer(1, 1, this.ctx.sampleRate || 44100);
+const src = this.ctx.createBufferSource();
+src.buffer = buf;
+src.connect(this.ctx.destination);
+src.start(0);
+} catch (_err) {
+// Ignore silent unlock errors
+}
+this.armed = true;
+return true;
+}
 
-    fetchState();
-    setInterval(fetchState, 30000);
-  </script>
+playTone(toneNumber = 4) {
+if (!this.ctx) {
+this.unlock();
+}
+if (!this.ctx) return false;
+if (this.ctx.state === 'suspended') {
+this.ctx.resume().catch(() => {});
+}
+
+const now = this.ctx.currentTime;
+const tone = Number(toneNumber) || 4;
+
+const playNote = (freq, startOffset, duration, type = 'sine', peakGain = 0.25, endFreq = null) => {
+const osc = this.ctx.createOscillator();
+const gain = this.ctx.createGain();
+osc.type = type;
+osc.frequency.setValueAtTime(freq, now + startOffset);
+if (endFreq !== null) {
+osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + startOffset + duration);
+}
+gain.gain.setValueAtTime(0.0001, now + startOffset);
+gain.gain.linearRampToValueAtTime(peakGain, now + startOffset + 0.015);
+gain.gain.exponentialRampToValueAtTime(0.0001, now + startOffset + duration);
+osc.connect(gain);
+gain.connect(this.ctx.destination);
+osc.start(now + startOffset);
+osc.stop(now + startOffset + duration + 0.02);
+};
+
+if (tone === 1) {
+playNote(1320, 0.0, 0.22, 'sine', 0.26, 990);
+playNote(1320, 0.35, 0.24, 'sine', 0.26, 990);
+} else if (tone === 2) {
+playNote(440, 0.0, 0.18, 'sawtooth', 0.22);
+playNote(554.37, 0.20, 0.18, 'sawtooth', 0.22);
+playNote(440, 0.42, 0.22, 'sawtooth', 0.22);
+} else if (tone === 3) {
+playNote(880, 0.0, 0.16, 'triangle', 0.26);
+playNote(1174.66, 0.16, 0.16, 'triangle', 0.26);
+playNote(1567.98, 0.32, 0.28, 'triangle', 0.28);
+} else if (tone === 5) {
+playNote(140, 0.0, 0.26, 'square', 0.26, 65);
+playNote(140, 0.32, 0.30, 'square', 0.28, 55);
+} else {
+playNote(620, 0.0, 0.28, 'sawtooth', 0.24, 1240);
+playNote(1240, 0.28, 0.28, 'sawtooth', 0.24, 620);
+}
+
+return true;
+}
+}
+
+class ConfluenceEngine {
+static classifyCandle(candle) {
+const open = Number(candle.open);
+const close = Number(candle.close);
+if (!Number.isFinite(open) || !Number.isFinite(close)) return 'NEUTRAL';
+if (close > open) return 'BULLISH';
+if (close < open) return 'BEARISH';
+return 'NEUTRAL';
+}
+
+static countElapsedHTFPeriods(htfSeries, anchorStartTime) {
+const anchorMs = new Date(anchorStartTime).getTime();
+if (!Number.isFinite(anchorMs)) return 1;
+const closedAfterAnchor = htfSeries
+.slice(1)
+.filter(c => new Date(c.datetime).getTime() > anchorMs);
+return Math.max(1, closedAfterAnchor.length + 1);
+}
+
+static evaluate(pair, series, options = {}) {
+const forceReanchorFromClosedHTF = Boolean(options.forceReanchorFromClosedHTF);
+const htf = Array.isArray(series?.htf) ? series.htf : [];
+const ltf = Array.isArray(series?.ltf) ? series.ltf : [];
+const currentPrice = Number(series?.currentPrice ?? (ltf[0] ? ltf[0].close : NaN));
+
+if (htf.length < 2 || ltf.length < 2 || !Number.isFinite(currentPrice)) {
+return {
+anchorHTF: pair.anchorHTF || null,
+referenceLevel: null,
+pullbackTime: null,
+currentPrice: Number.isFinite(currentPrice) ? currentPrice : null,
+status: 'WAITING_PULLBACK',
+shouldNotify: false,
+signature: null,
+events: []
+};
+}
+
+const events = [];
+const formingHTF = htf[0];
+const latestClosedHTF = htf[1];
+const closedHTFDir = this.classifyCandle(latestClosedHTF);
+
+let anchor = pair.anchorHTF ? { ...pair.anchorHTF } : null;
+
+if (anchor && forceReanchorFromClosedHTF) {
+const anchorMatchesClosed =
+(closedHTFDir === 'BULLISH' && anchor.direction === 'BULLISH' && anchor.anchorOpenTime === latestClosedHTF.datetime) ||
+(closedHTFDir === 'BEARISH' && anchor.direction === 'BEARISH' && anchor.anchorOpenTime === latestClosedHTF.datetime);
+
+if (!anchorMatchesClosed && (closedHTFDir === 'BULLISH' || closedHTFDir === 'BEARISH')) {
+events.push({
+type: 'BIAS_SET',
+text: `Synced HTF bias to latest closed ${closedHTFDir} candle (${latestClosedHTF.datetime.slice(0, 10)}).`
+});
+anchor = null;
+}
+}
+
+if (anchor) {
+const highestPrice = Math.max(currentPrice, Number(formingHTF.high));
+const lowestPrice = Math.min(currentPrice, Number(formingHTF.low));
+const inv = Number(anchor.invalidationLevel);
+
+const bearInvalidated = anchor.direction === 'BEARISH' && highestPrice > inv;
+const bullInvalidated = anchor.direction === 'BULLISH' && lowestPrice < inv;
+
+if (bearInvalidated || bullInvalidated) {
+events.push({
+type: 'INVALIDATED',
+text: `${anchor.direction} HTF invalidation (${inv}) breached. Resetting anchor and checking latest closed HTF candle.`
+});
+anchor = null;
+} else {
+const prevPeriods = Number(anchor.periodsElapsed) || 1;
+const nextPeriods = this.countElapsedHTFPeriods(htf, anchor.anchorOpenTime);
+anchor.periodsElapsed = nextPeriods;
+if (nextPeriods > prevPeriods) {
+events.push({
+type: 'PERSIST',
+text: `New HTF period entered without breaking ${anchor.direction === 'BEARISH' ? 'High' : 'Low'} invalidation (${inv}). Keeping ${anchor.direction} bias (Day/Period ${nextPeriods}).`
+});
+}
+}
+}
+
+if (!anchor) {
+if (closedHTFDir === 'BULLISH') {
+const invLow = Number(latestClosedHTF.low);
+anchor = {
+direction: 'BULLISH',
+invalidationLevel: invLow,
+anchorOpenTime: latestClosedHTF.datetime,
+periodsElapsed: this.countElapsedHTFPeriods(htf, latestClosedHTF.datetime)
+};
+events.push({
+type: 'BIAS_SET',
+text: `Closed HTF candle is BULLISH (close > open). Anchor Invalidation Low = ${invLow}.`
+});
+} else if (closedHTFDir === 'BEARISH') {
+const invHigh = Number(latestClosedHTF.high);
+anchor = {
+direction: 'BEARISH',
+invalidationLevel: invHigh,
+anchorOpenTime: latestClosedHTF.datetime,
+periodsElapsed: this.countElapsedHTFPeriods(htf, latestClosedHTF.datetime)
+};
+events.push({
+type: 'BIAS_SET',
+text: `Closed HTF candle is BEARISH (close < open). Anchor Invalidation High = ${invHigh}.`
+});
+} else {
+return {
+anchorHTF: null,
+referenceLevel: null,
+pullbackTime: null,
+currentPrice,
+status: 'WAITING_PULLBACK',
+shouldNotify: false,
+signature: null,
+events
+};
+}
+}
+
+const anchorMs = new Date(anchor.anchorOpenTime).getTime();
+const closedLtfInWindow = ltf
+.slice(1)
+.filter(c => new Date(c.datetime).getTime() >= anchorMs);
+
+let pullbackCandle = null;
+for (let i = 0; i < closedLtfInWindow.length; i++) {
+const c = closedLtfInWindow[i];
+const ltfDir = this.classifyCandle(c);
+if (anchor.direction === 'BEARISH' && ltfDir === 'BULLISH') {
+pullbackCandle = c;
+break;
+}
+if (anchor.direction === 'BULLISH' && ltfDir === 'BEARISH') {
+pullbackCandle = c;
+break;
+}
+}
+
+if (!pullbackCandle) {
+return {
+anchorHTF: anchor,
+referenceLevel: null,
+pullbackTime: null,
+currentPrice,
+status: events.some(e => e.type === 'INVALIDATED') ? 'INVALIDATED' : 'WAITING_PULLBACK',
+shouldNotify: false,
+signature: null,
+events
+};
+}
+
+const referenceLevel = anchor.direction === 'BEARISH'
+? Number(pullbackCandle.low)
+: Number(pullbackCandle.high);
+
+if (!Number.isFinite(referenceLevel)) {
+return {
+anchorHTF: anchor,
+referenceLevel: null,
+pullbackTime: null,
+currentPrice,
+status: 'WAITING_PULLBACK',
+shouldNotify: false,
+signature: null,
+events
+};
+}
+
+const formingLTF = ltf[0];
+const latestClosedLTF = ltf[1];
+let aligned = false;
+
+if (pair.triggerMode === 'WICK') {
+if (anchor.direction === 'BEARISH') {
+const lowestLtfPrice = Math.min(currentPrice, Number(formingLTF.low));
+aligned = lowestLtfPrice <= referenceLevel;
+} else {
+const highestLtfPrice = Math.max(currentPrice, Number(formingLTF.high));
+aligned = highestLtfPrice >= referenceLevel;
+}
+} else {
+const pbMs = new Date(pullbackCandle.datetime).getTime();
+const closedLtfMs = new Date(latestClosedLTF.datetime).getTime();
+if (closedLtfMs >= pbMs) {
+const closedLtfPrice = Number(latestClosedLTF.close);
+if (anchor.direction === 'BEARISH') {
+aligned = closedLtfPrice <= referenceLevel;
+} else {
+aligned = closedLtfPrice >= referenceLevel;
+}
+}
+}
+
+const signature = `${anchor.anchorOpenTime}|${anchor.direction}|${pullbackCandle.datetime}|${referenceLevel}|${pair.triggerMode}`;
+const shouldNotify = aligned && pair.lastAlertSignature !== signature;
+
+return {
+anchorHTF: anchor,
+referenceLevel,
+pullbackTime: pullbackCandle.datetime,
+currentPrice,
+status: aligned ? 'ALIGNED' : 'PULLBACK_READY',
+shouldNotify,
+signature,
+events
+};
+}
+}
+
+class EmpireConfluenceRadar {
+constructor() {
+this.storage = new SafeStorage();
+this.audio = new WebAudioAlarmEngine();
+this.settings = this.loadSettings();
+this.logs = this.loadLogs();
+this.simMode = false;
+this.pollTimer = null;
+this.toastTimer = null;
+this.datasets = {};
+this.pairs = this.loadPairs();
+
+this.syncSettingsInputs();
+this.renderAll();
+this.configureAutoPoll();
+}
+
+loadSettings() {
+try {
+const raw = this.storage.getItem('eop_confluence_settings_v2');
+const parsed = raw ? JSON.parse(raw) : {};
+return {
+apiKey: typeof parsed.apiKey === 'string' ? parsed.apiKey : '',
+tgToken: typeof parsed.tgToken === 'string' ? parsed.tgToken : '',
+tgChatId: typeof parsed.tgChatId === 'string' ? parsed.tgChatId : '',
+pollIntervalSec: Math.max(0, Number(parsed.pollIntervalSec) || 0),
+soundTone: [1, 2, 3, 4, 5].includes(Number(parsed.soundTone)) ? Number(parsed.soundTone) : 4,
+soundEnabled: parsed.soundEnabled !== false
+};
+} catch (_err) {
+return { apiKey: '', tgToken: '', tgChatId: '', pollIntervalSec: 0, soundTone: 4, soundEnabled: true };
+}
+}
+
+saveSettings() {
+this.settings = {
+apiKey: document.getElementById('apiKeyInput').value.trim(),
+tgToken: document.getElementById('tgTokenInput').value.trim(),
+tgChatId: document.getElementById('tgChatIdInput').value.trim(),
+pollIntervalSec: Math.max(0, Number(document.getElementById('pollSecInput').value) || 0),
+soundTone: Number(document.getElementById('soundToneSelect').value) || 4,
+soundEnabled: Boolean(document.getElementById('soundEnabledCheckbox').checked)
+};
+this.storage.setItem('eop_confluence_settings_v2', JSON.stringify(this.settings));
+this.updateTelegramDot();
+this.updateAudioButtons();
+this.configureAutoPoll();
+this.toggleSettingsModal(false);
+this.addLog('INFO', 'SYSTEM', `Settings saved (Tone ${this.settings.soundTone}, Sound ${this.settings.soundEnabled ? 'On' : 'Off'}).`);
+this.showToast('Settings saved', 'success');
+}
+
+syncSettingsInputs() {
+document.getElementById('apiKeyInput').value = this.settings.apiKey;
+document.getElementById('tgTokenInput').value = this.settings.tgToken;
+document.getElementById('tgChatIdInput').value = this.settings.tgChatId;
+document.getElementById('pollSecInput').value = String(this.settings.pollIntervalSec);
+document.getElementById('soundToneSelect').value = String(this.settings.soundTone);
+document.getElementById('soundEnabledCheckbox').checked = Boolean(this.settings.soundEnabled);
+this.updateTelegramDot();
+this.updateAudioButtons();
+}
+
+updateTelegramDot() {
+const dot = document.getElementById('tgStatusDot');
+dot.style.display = (this.settings.tgToken && this.settings.tgChatId) ? 'block' : 'none';
+}
+
+updateAudioButtons() {
+const headerBtn = document.getElementById('headerAudioBtn');
+const headerLabel = document.getElementById('headerAudioLabel');
+const modalBtn = document.getElementById('modalArmAudioBtn');
+if (this.audio.armed) {
+headerBtn.classList.add('armed');
+headerLabel.textContent = 'Armed';
+modalBtn.classList.add('armed');
+modalBtn.textContent = 'Audio Armed ✓';
+} else {
+headerBtn.classList.remove('armed');
+headerLabel.textContent = 'Arm';
+modalBtn.classList.remove('armed');
+modalBtn.textContent = 'Tap to Arm Audio';
+}
+}
+
+armAudio(showFeedback = true) {
+const ok = this.audio.unlock();
+this.updateAudioButtons();
+if (ok && showFeedback) {
+this.showToast('Audio armed for radar alerts', 'success');
+}
+}
+
+onToneChange(val) {
+this.settings.soundTone = Number(val) || 4;
+this.storage.setItem('eop_confluence_settings_v2', JSON.stringify(this.settings));
+this.testTone();
+}
+
+onSoundToggle(checked) {
+this.settings.soundEnabled = Boolean(checked);
+this.storage.setItem('eop_confluence_settings_v2', JSON.stringify(this.settings));
+}
+
+testTone() {
+const tone = Number(document.getElementById('soundToneSelect').value) || this.settings.soundTone || 4;
+this.settings.soundTone = tone;
+this.storage.setItem('eop_confluence_settings_v2', JSON.stringify(this.settings));
+const played = this.audio.playTone(tone);
+this.updateAudioButtons();
+if (played) {
+this.showToast(`Playing Tone ${tone}`, 'info');
+} else {
+this.showToast('Could not play tone on this device', 'warning');
+}
+}
+
+triggerEventSound(eventType, symbol) {
+if (!this.settings.soundEnabled) return;
+if (!this.audio.armed) return;
+if (eventType === 'ALIGNED' || eventType === 'INVALIDATED') {
+this.audio.playTone(this.settings.soundTone);
+this.addLog('AUDIO', symbol, `Played Tone ${this.settings.soundTone} on ${eventType}.`);
+}
+}
+
+loadLogs() {
+try {
+const raw = this.storage.getItem('eop_confluence_logs_v2');
+return raw ? JSON.parse(raw) : [];
+} catch (_err) {
+return [];
+}
+}
+
+persistLogs() {
+this.storage.setItem('eop_confluence_logs_v2', JSON.stringify(this.logs.slice(0, 75)));
+}
+
+addLog(type, symbol, text) {
+const entry = {
+id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+type,
+symbol,
+text
+};
+this.logs.unshift(entry);
+if (this.logs.length > 75) this.logs.pop();
+this.persistLogs();
+this.renderLogs();
+}
+
+clearLogs() {
+this.logs = [];
+this.persistLogs();
+this.renderLogs();
+this.showToast('Activity log cleared', 'info');
+}
+
+getBasePrice(symbol) {
+const s = symbol.toUpperCase();
+if (s.includes('XAU')) return 2685.40;
+if (s.includes('US30')) return 43920.00;
+if (s.includes('BTC')) return 96450.00;
+if (s.includes('ETH')) return 3540.00;
+if (s.includes('EUR')) return 1.0842;
+if (s.includes('GBP/JPY')) return 194.65;
+if (s.includes('NAS100')) return 21450.00;
+return 125.00;
+}
+
+getStep(base) {
+if (base >= 20000) return 180;
+if (base >= 1000) return 14;
+if (base >= 50) return 2.2;
+return 0.0025;
+}
+
+formatPrice(value, symbol = '') {
+if (value === null || value === undefined || !Number.isFinite(Number(value))) return '—';
+const num = Number(value);
+if (symbol.toUpperCase().includes('JPY')) return num.toFixed(3);
+if (num < 10) return num.toFixed(5);
+return num.toFixed(2);
+}
+
+seedDataset(pair, profile) {
+const base = this.getBasePrice(pair.symbol);
+const step = this.getStep(base);
+const day0 = new Date('2026-12-10T00:00:00Z').getTime();
+const day1 = day0 + 24 * 3600 * 1000;
+const day2 = day1 + 24 * 3600 * 1000;
+
+if (profile === 'BULLISH_PERSISTENT_PULLBACK') {
+const openD1 = +(base - step * 0.4).toFixed(5);
+const lowD1 = +(openD1 - step * 0.9).toFixed(5);
+const closeD1 = +(openD1 + step * 1.15).toFixed(5);
+const highD1 = +(closeD1 + step * 0.25).toFixed(5);
+
+const openD2 = closeD1;
+const pbHigh = +(openD2 + step * 0.35).toFixed(5);
+const pbClose = +(openD2 - step * 0.22).toFixed(5);
+const pbLow = +(pbClose - step * 0.08).toFixed(5);
+
+this.datasets[pair.id] = {
+base,
+step,
+clockMs: day2 + 8 * 3600 * 1000,
+currentPrice: pbClose,
+htf: [
+{ datetime: new Date(day2).toISOString(), open: openD2, high: pbHigh, low: pbLow, close: pbClose },
+{ datetime: new Date(day1).toISOString(), open: openD1, high: highD1, low: lowD1, close: closeD1 },
+{ datetime: new Date(day0).toISOString(), open: +(base - step * 1.2).toFixed(5), high: base, low: +(base - step * 1.6).toFixed(5), close: +(base - step * 0.4).toFixed(5) }
+],
+ltf: [
+{ datetime: new Date(day2 + 8 * 3600 * 1000).toISOString(), open: pbClose, high: pbClose, low: pbClose, close: pbClose },
+{ datetime: new Date(day2 + 4 * 3600 * 1000).toISOString(), open: openD2, high: pbHigh, low: pbLow, close: pbClose }
+]
+};
+return;
+}
+
+if (profile === 'BEARISH_NO_PULLBACK') {
+const openD1 = +(base + step * 0.4).toFixed(5);
+const highD1 = +(openD1 + step * 0.95).toFixed(5);
+const closeD1 = +(openD1 - step * 1.1).toFixed(5);
+const lowD1 = +(closeD1 - step * 0.2).toFixed(5);
+
+const openD2 = closeD1;
+const c2 = +(openD2 - step * 0.18).toFixed(5);
+
+this.datasets[pair.id] = {
+base,
+step,
+clockMs: day2 + 4 * 3600 * 1000,
+currentPrice: c2,
+htf: [
+{ datetime: new Date(day2).toISOString(), open: openD2, high: openD2, low: c2, close: c2 },
+{ datetime: new Date(day1).toISOString(), open: openD1, high: highD1, low: lowD1, close: closeD1 },
+{ datetime: new Date(day0).toISOString(), open: +(base + step * 1.1).toFixed(5), high: +(base + step * 1.5).toFixed(5), low: base, close: +(base + step * 0.4).toFixed(5) }
+],
+ltf: [
+{ datetime: new Date(day2 + 4 * 3600 * 1000).toISOString(), open: c2, high: c2, low: c2, close: c2 },
+{ datetime: new Date(day2).toISOString(), open: openD2, high: openD2, low: c2, close: c2 }
+]
+};
+return;
+}
+
+const openD1 = +(base + step * 0.45).toFixed(5);
+const highD1 = +(openD1 + step * 1.0).toFixed(5);
+const closeD1 = +(openD1 - step * 1.15).toFixed(5);
+const lowD1 = +(closeD1 - step * 0.2).toFixed(5);
+
+const openD2 = closeD1;
+const pbLow = +(openD2 - step * 0.12).toFixed(5);
+const pbClose = +(openD2 + step * 0.32).toFixed(5);
+const pbHigh = +(pbClose + step * 0.08).toFixed(5);
+
+this.datasets[pair.id] = {
+base,
+step,
+clockMs: day2 + 8 * 3600 * 1000,
+currentPrice: pbClose,
+htf: [
+{ datetime: new Date(day2).toISOString(), open: openD2, high: pbHigh, low: pbLow, close: pbClose },
+{ datetime: new Date(day1).toISOString(), open: openD1, high: highD1, low: lowD1, close: closeD1 },
+{ datetime: new Date(day0).toISOString(), open: +(base + step * 1.2).toFixed(5), high: +(base + step * 1.6).toFixed(5), low: base, close: +(base + step * 0.45).toFixed(5) }
+],
+ltf: [
+{ datetime: new Date(day2 + 8 * 3600 * 1000).toISOString(), open: pbClose, high: pbClose, low: pbClose, close: pbClose },
+{ datetime: new Date(day2 + 4 * 3600 * 1000).toISOString(), open: openD2, high: pbHigh, low: pbLow, close: pbClose }
+]
+};
+}
+
+createPair(symbol, timeframe = 'Daily / 4H', triggerMode = 'WICK', profile = 'BEARISH_PERSISTENT_PULLBACK') {
+const pair = {
+id: `pair_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+symbol: symbol.toUpperCase().trim(),
+alertsEnabled: true,
+timeframe,
+triggerMode,
+anchorHTF: null,
+referenceLevel: null,
+pullbackTime: null,
+currentPrice: null,
+status: 'WAITING_PULLBACK',
+lastAlertSignature: null,
+lastScan: null
+};
+this.seedDataset(pair, profile);
+this.evaluatePair(pair, false, false, false);
+return pair;
+}
+
+loadPairs() {
+try {
+const raw = this.storage.getItem('eop_confluence_pairs_v2');
+if (raw) {
+const parsed = JSON.parse(raw);
+if (Array.isArray(parsed) && parsed.length > 0) {
+parsed.forEach((p, idx) => {
+const fallbackProfile =
+idx === 0 ? 'BEARISH_PERSISTENT_PULLBACK'
+: idx === 1 ? 'BULLISH_PERSISTENT_PULLBACK'
+: idx === 2 ? 'BEARISH_NO_PULLBACK'
+: 'BULLISH_PERSISTENT_PULLBACK';
+if (!this.datasets[p.id]) {
+this.seedDataset(p, fallbackProfile);
+}
+this.evaluatePair(p, false, false, false);
+});
+return parsed;
+}
+}
+} catch (_err) {
+// Fall through to defaults
+}
+
+const defaults = [
+this.createPair('XAU/USD', 'Daily / 4H', 'WICK', 'BEARISH_PERSISTENT_PULLBACK'),
+this.createPair('US30', 'Daily / 4H', 'WICK', 'BULLISH_PERSISTENT_PULLBACK'),
+this.createPair('ETH/USD', 'Weekly / Daily', 'CLOSE', 'BEARISH_NO_PULLBACK'),
+this.createPair('BTC/USD', 'Daily / 4H', 'WICK', 'BULLISH_PERSISTENT_PULLBACK')
+];
+this.savePairs();
+return defaults;
+}
+
+savePairs() {
+this.storage.setItem('eop_confluence_pairs_v2', JSON.stringify(this.pairs));
+}
+
+handleAddCustomPair() {
+const input = document.getElementById('customPairInput');
+const sym = input.value.trim().toUpperCase();
+if (!sym) {
+this.showToast('Enter a trading pair symbol first', 'warning');
+return;
+}
+this.addPair(sym);
+input.value = '';
+}
+
+addPair(symbol) {
+const clean = symbol.toUpperCase().trim();
+if (!clean) return;
+if (this.pairs.some(p => p.symbol === clean)) {
+this.showToast(`${clean} is already on your radar`, 'warning');
+return;
+}
+const pair = this.createPair(clean, 'Daily / 4H', 'WICK', 'BEARISH_PERSISTENT_PULLBACK');
+this.pairs.unshift(pair);
+this.savePairs();
+this.renderCards();
+this.addLog('INFO', clean, `Added ${clean} (${pair.timeframe} • ${pair.triggerMode === 'WICK' ? 'Wick Break' : 'Candle Close'}).`);
+this.showToast(`Added ${clean}`, 'success');
+}
+
+deletePair(id) {
+const target = this.pairs.find(p => p.id === id);
+this.pairs = this.pairs.filter(p => p.id !== id);
+delete this.datasets[id];
+this.savePairs();
+this.renderCards();
+if (target) {
+this.addLog('INFO', target.symbol, 'Removed pair from watchlist.');
+this.showToast(`Removed ${target.symbol}`, 'info');
+}
+}
+
+togglePairAlerts(id) {
+const pair = this.pairs.find(p => p.id === id);
+if (!pair) return;
+pair.alertsEnabled = !pair.alertsEnabled;
+this.savePairs();
+this.renderCards();
+this.showToast(`${pair.symbol} Telegram alerts ${pair.alertsEnabled ? 'ON' : 'OFF'}`, 'info');
+}
+
+setTimeframe(id, timeframe) {
+const pair = this.pairs.find(p => p.id === id);
+if (!pair) return;
+pair.timeframe = timeframe;
+pair.anchorHTF = null;
+pair.referenceLevel = null;
+pair.pullbackTime = null;
+pair.lastAlertSignature = null;
+this.seedDataset(pair, 'BEARISH_PERSISTENT_PULLBACK');
+this.evaluatePair(pair, true, true, false);
+this.savePairs();
+this.renderCards();
+}
+
+setTriggerMode(id, mode) {
+const pair = this.pairs.find(p => p.id === id);
+if (!pair) return;
+pair.triggerMode = mode;
+this.evaluatePair(pair, true, false, false);
+this.savePairs();
+this.renderCards();
+}
+
+evaluatePair(pair, allowTelegram = true, forceReanchorFromClosedHTF = false, allowSound = true) {
+if (!this.datasets[pair.id]) {
+this.seedDataset(pair, 'BEARISH_PERSISTENT_PULLBACK');
+}
+const result = ConfluenceEngine.evaluate(pair, this.datasets[pair.id], {
+forceReanchorFromClosedHTF
+});
+
+pair.anchorHTF = result.anchorHTF;
+pair.referenceLevel = result.referenceLevel;
+pair.pullbackTime = result.pullbackTime;
+pair.currentPrice = result.currentPrice;
+pair.status = result.status;
+pair.lastScan = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+result.events.forEach(ev => {
+this.addLog(ev.type, pair.symbol, ev.text);
+if (allowSound && ev.type === 'INVALIDATED') {
+this.triggerEventSound('INVALIDATED', pair.symbol);
+}
+});
+
+if (result.shouldNotify && pair.referenceLevel !== null && pair.anchorHTF) {
+pair.lastAlertSignature = result.signature;
+const dir = pair.anchorHTF.direction;
+const periodNum = pair.anchorHTF.periodsElapsed || 1;
+const modeLabel = pair.triggerMode === 'WICK' ? 'Wick Break' : 'Candle Close';
+const persistNote = periodNum > 1 ? ` (Persistent Period ${periodNum})` : '';
+
+this.addLog(
+'ALIGNED',
+pair.symbol,
+`ALIGNED ${dir}${persistNote}: broke LTF Ref ${this.formatPrice(pair.referenceLevel, pair.symbol)} via ${modeLabel}.`
+);
+
+if (allowSound) {
+this.triggerEventSound('ALIGNED', pair.symbol);
+}
+
+if (allowTelegram && pair.alertsEnabled) {
+const htmlMsg = [
+`🚨 <b>Empire of Pips Confluence Radar: ${this.escapeHtml(pair.symbol)} ALIGNED</b>`,
+``,
+`📊 <b>HTF Bias:</b> ${this.escapeHtml(dir)}${this.escapeHtml(persistNote)}`,
+`⏱ <b>Timeframe:</b> ${this.escapeHtml(pair.timeframe)}`,
+`⚡ <b>Trigger:</b> ${this.escapeHtml(modeLabel)}`,
+`🎯 <b>LTF Ref Level:</b> <code>${this.formatPrice(pair.referenceLevel, pair.symbol)}</code>`,
+`🛡 <b>HTF Invalidation:</b> <code>${this.formatPrice(pair.anchorHTF.invalidationLevel, pair.symbol)}</code>`,
+`💰 <b>Price:</b> <code>${this.formatPrice(pair.currentPrice, pair.symbol)}</code>`
+].join('\n');
+this.sendTelegramMessage(htmlMsg, pair.symbol);
+}
+}
+}
+
+mapIntervals(tfLabel) {
+if (tfLabel === 'Monthly / Weekly') return { htf: '1month', ltf: '1week' };
+if (tfLabel === 'Weekly / Daily') return { htf: '1week', ltf: '1day' };
+return { htf: '1day', ltf: '4h' };
+}
+
+mapTdSymbol(symbol) {
+const s = symbol.toUpperCase().trim();
+if (s === 'US30') return 'DJI';
+if (s === 'NAS100') return 'NDX';
+return s;
+}
+
+async fetchTwelveDataCandles(symbol, interval, outputsize = 30) {
+const apiKey = this.settings.apiKey;
+const encodedSym = encodeURIComponent(this.mapTdSymbol(symbol));
+const url = `https://api.twelvedata.com/time_series?symbol=${encodedSym}&interval=${interval}&outputsize=${outputsize}&apikey=${encodeURIComponent(apiKey)}`;
+const res = await fetch(url);
+const json = await res.json();
+if (json.status === 'error') {
+throw new Error(json.message || 'Twelve Data returned an error');
+}
+if (!Array.isArray(json.values) || json.values.length < 2) {
+throw new Error('Insufficient candle rows returned by Twelve Data');
+}
+return json.values.map(row => ({
+datetime: row.datetime,
+open: Number(row.open),
+high: Number(row.high),
+low: Number(row.low),
+close: Number(row.close)
+}));
+}
+
+async refreshNow(showFeedback = true) {
+const icon = document.getElementById('refreshIcon');
+icon.classList.add('spinning');
+
+try {
+if (!this.settings.apiKey) {
+this.pairs.forEach(pair => this.evaluatePair(pair, true, false, true));
+this.savePairs();
+this.renderCards();
+if (showFeedback) {
+this.showToast('Evaluated pairs (add Twelve Data API key in Settings for live candles)', 'info');
+}
+return;
+}
+
+for (const pair of this.pairs) {
+try {
+const { htf, ltf } = this.mapIntervals(pair.timeframe);
+const [htfCandles, ltfCandles] = await Promise.all([
+this.fetchTwelveDataCandles(pair.symbol, htf, 24),
+this.fetchTwelveDataCandles(pair.symbol, ltf, 60)
+]);
+this.datasets[pair.id] = {
+base: ltfCandles[0].close,
+step: this.getStep(ltfCandles[0].close),
+clockMs: Date.now(),
+currentPrice: ltfCandles[0].close,
+htf: htfCandles,
+ltf: ltfCandles
+};
+this.evaluatePair(pair, true, true, true);
+} catch (err) {
+this.addLog('ERROR', pair.symbol, `Twelve Data fetch failed: ${err.message}`);
+this.evaluatePair(pair, true, false, true);
+}
+}
+
+this.savePairs();
+this.renderCards();
+if (showFeedback) {
+this.showToast('Radar refresh complete', 'success');
+}
+} finally {
+icon.classList.remove('spinning');
+}
+}
+
+configureAutoPoll() {
+if (this.pollTimer) {
+clearInterval(this.pollTimer);
+this.pollTimer = null;
+}
+const sec = Number(this.settings.pollIntervalSec) || 0;
+if (sec > 0) {
+this.pollTimer = setInterval(() => {
+this.refreshNow(false);
+}, sec * 1000);
+}
+}
+
+escapeHtml(str) {
+return String(str ?? '')
+.replace(/&/g, '&amp;')
+.replace(/</g, '&lt;')
+.replace(/>/g, '&gt;');
+}
+
+async sendTelegramMessage(htmlText, label = 'ALERT') {
+const token = (this.settings.tgToken || document.getElementById('tgTokenInput').value || '').trim();
+const chatId = (this.settings.tgChatId || document.getElementById('tgChatIdInput').value || '').trim();
+
+if (!token || !chatId) {
+this.addLog('WARN', label, 'Telegram skipped: configure Bot Token and Chat ID in Settings.');
+return false;
+}
+
+const url = `https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`;
+try {
+const resp = await fetch(url, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({
+chat_id: chatId,
+text: htmlText,
+parse_mode: 'HTML',
+disable_web_page_preview: true
+})
+});
+const data = await resp.json();
+if (!resp.ok || !data.ok) {
+throw new Error(data.description || `HTTP ${resp.status}`);
+}
+this.addLog('TELEGRAM', label, `Telegram alert delivered to chat ${chatId}.`);
+return true;
+} catch (err) {
+this.addLog('ERROR', label, `Telegram error: ${err.message}`);
+return false;
+}
+}
+
+async sendTestAlert() {
+this.settings.tgToken = document.getElementById('tgTokenInput').value.trim();
+this.settings.tgChatId = document.getElementById('tgChatIdInput').value.trim();
+this.storage.setItem('eop_confluence_settings_v2', JSON.stringify(this.settings));
+this.updateTelegramDot();
+
+const msg = [
+`📡 <b>Empire of Pips Confluence Radar — Test Alert</b>`,
+``,
+`✅ Telegram notifications are connected and ready.`
+].join('\n');
+
+const ok = await this.sendTelegramMessage(msg, 'TEST');
+if (ok) {
+this.showToast('Test Telegram alert sent!', 'success');
+} else {
+this.showToast('Could not send test alert — check log & credentials', 'warning');
+}
+}
+
+toggleSimMode() {
+this.simMode = !this.simMode;
+const btn = document.getElementById('simToggleBtn');
+const banner = document.getElementById('simBanner');
+const sub = document.getElementById('headerSub');
+
+if (this.simMode) {
+btn.classList.add('sim-active');
+banner.style.display = 'flex';
+sub.textContent = 'SIMULATOR ACTIVE • PERSISTENT BIAS LAB';
+sub.style.color = '#fbbf24';
+} else {
+btn.classList.remove('sim-active');
+banner.style.display = 'none';
+sub.textContent = 'Persistent HTF/LTF Bias Engine';
+sub.style.color = '#94a3b8';
+}
+this.renderCards();
+}
+
+simCloseHTF(id, direction) {
+const pair = this.pairs.find(p => p.id === id);
+if (!pair) return;
+this.armAudio(false);
+if (!this.datasets[id]) this.seedDataset(pair, 'BEARISH_PERSISTENT_PULLBACK');
+const ds = this.datasets[id];
+const step = ds.step;
+
+ds.clockMs += 24 * 3600 * 1000;
+const closedTime = new Date(ds.clockMs).toISOString();
+const formingTime = new Date(ds.clockMs + 24 * 3600 * 1000).toISOString();
+
+pair.anchorHTF = null;
+pair.referenceLevel = null;
+pair.pullbackTime = null;
+pair.lastAlertSignature = null;
+
+const open = ds.currentPrice;
+let closedCandle;
+if (direction === 'BULLISH') {
+const low = +(open - step * 0.85).toFixed(5);
+const close = +(open + step * 1.1).toFixed(5);
+const high = +(close + step * 0.2).toFixed(5);
+closedCandle = { datetime: closedTime, open, high, low, close };
+ds.currentPrice = close;
+} else {
+const high = +(open + step * 0.85).toFixed(5);
+const close = +(open - step * 1.1).toFixed(5);
+const low = +(close - step * 0.2).toFixed(5);
+closedCandle = { datetime: closedTime, open, high, low, close };
+ds.currentPrice = close;
+}
+
+ds.htf.unshift(closedCandle);
+ds.htf.unshift({ datetime: formingTime, open: ds.currentPrice, high: ds.currentPrice, low: ds.currentPrice, close: ds.currentPrice });
+ds.ltf.unshift(closedCandle);
+ds.ltf.unshift({ datetime: formingTime, open: ds.currentPrice, high: ds.currentPrice, low: ds.currentPrice, close: ds.currentPrice });
+
+this.evaluatePair(pair, true, true, true);
+this.savePairs();
+this.renderCards();
+this.showToast(`${pair.symbol} closed ${direction} HTF`, 'info');
+}
+
+simNextHTFPeriodKeepBias(id) {
+const pair = this.pairs.find(p => p.id === id);
+if (!pair || !pair.anchorHTF) {
+this.showToast('Establish an HTF bias first', 'warning');
+return;
+}
+this.armAudio(false);
+const ds = this.datasets[id];
+const step = ds.step;
+const dir = pair.anchorHTF.direction;
+const inv = Number(pair.anchorHTF.invalidationLevel);
+
+ds.clockMs += 24 * 3600 * 1000;
+const closedTime = new Date(ds.clockMs).toISOString();
+const nextFormingTime = new Date(ds.clockMs + 24 * 3600 * 1000).toISOString();
+
+const open = ds.currentPrice;
+const close = dir === 'BEARISH'
+? Math.min(inv - step * 0.25, +(open + step * 0.25).toFixed(5))
+: Math.max(inv + step * 0.25, +(open - step * 0.25).toFixed(5));
+
+const newClosedHTF = {
+datetime: closedTime,
+open,
+high: dir === 'BEARISH' ? Math.min(inv - step * 0.1, Math.max(open, close) + step * 0.05) : Math.max(open, close) + step * 0.05,
+low: dir === 'BULLISH' ? Math.max(inv + step * 0.1, Math.min(open, close) - step * 0.05) : Math.min(open, close) - step * 0.05,
+close: +close.toFixed(5)
+};
+
+ds.htf.unshift(newClosedHTF);
+ds.htf.unshift({ datetime: nextFormingTime, open: newClosedHTF.close, high: newClosedHTF.close, low: newClosedHTF.close, close: newClosedHTF.close });
+ds.currentPrice = newClosedHTF.close;
+
+this.evaluatePair(pair, true, false, true);
+this.savePairs();
+this.renderCards();
+this.showToast(`New HTF period entered — ${dir} bias preserved!`, 'success');
+}
+
+simPullbackLTF(id) {
+const pair = this.pairs.find(p => p.id === id);
+if (!pair || !pair.anchorHTF) {
+this.showToast('Establish an HTF bias first', 'warning');
+return;
+}
+this.armAudio(false);
+const ds = this.datasets[id];
+const step = ds.step;
+const dir = pair.anchorHTF.direction;
+const inv = Number(pair.anchorHTF.invalidationLevel);
+
+ds.clockMs += 4 * 3600 * 1000;
+const pbTime = new Date(ds.clockMs).toISOString();
+const nextTime = new Date(ds.clockMs + 4 * 3600 * 1000).toISOString();
+const open = ds.currentPrice;
+
+let pbCandle;
+if (dir === 'BEARISH') {
+const close = Math.min(inv - step * 0.2, +(open + step * 0.35).toFixed(5));
+const low = +(open - step * 0.1).toFixed(5);
+pbCandle = { datetime: pbTime, open, high: +(close + step * 0.05).toFixed(5), low, close };
+} else {
+const close = Math.max(inv + step * 0.2, +(open - step * 0.35).toFixed(5));
+const high = +(open + step * 0.1).toFixed(5);
+pbCandle = { datetime: pbTime, open, high, low: +(close - step * 0.05).toFixed(5), close };
+}
+
+ds.ltf[0] = pbCandle;
+ds.ltf.unshift({ datetime: nextTime, open: pbCandle.close, high: pbCandle.close, low: pbCandle.close, close: pbCandle.close });
+ds.currentPrice = pbCandle.close;
+
+this.evaluatePair(pair, true, false, true);
+this.savePairs();
+this.renderCards();
+this.showToast(`LTF pullback ready • Ref: ${this.formatPrice(pair.referenceLevel, pair.symbol)}`, 'info');
+}
+
+simBreakReference(id) {
+const pair = this.pairs.find(p => p.id === id);
+if (!pair || !pair.anchorHTF || pair.referenceLevel === null) {
+this.showToast('No LTF pullback reference yet — alignment blocked by pullback gate', 'warning');
+return;
+}
+this.armAudio(false);
+const ds = this.datasets[id];
+const step = ds.step;
+const dir = pair.anchorHTF.direction;
+const ref = Number(pair.referenceLevel);
+
+ds.clockMs += 4 * 3600 * 1000;
+const targetPrice = dir === 'BEARISH'
+? +(ref - step * 0.25).toFixed(5)
+: +(ref + step * 0.25).toFixed(5);
+
+if (pair.triggerMode === 'WICK') {
+ds.currentPrice = targetPrice;
+ds.ltf[0].low = Math.min(Number(ds.ltf[0].low), targetPrice);
+ds.ltf[0].high = Math.max(Number(ds.ltf[0].high), targetPrice);
+ds.ltf[0].close = targetPrice;
+} else {
+const closedBreak = {
+datetime: new Date(ds.clockMs).toISOString(),
+open: ds.currentPrice,
+high: Math.max(Number(ds.currentPrice), targetPrice),
+low: Math.min(Number(ds.currentPrice), targetPrice),
+close: targetPrice
+};
+ds.ltf[0] = closedBreak;
+ds.ltf.unshift({ datetime: new Date(ds.clockMs + 4 * 3600 * 1000).toISOString(), open: targetPrice, high: targetPrice, low: targetPrice, close: targetPrice });
+ds.currentPrice = targetPrice;
+}
+
+this.evaluatePair(pair, true, false, true);
+this.savePairs();
+this.renderCards();
+this.showToast(`${pair.symbol} ALIGNED!`, 'success');
+}
+
+simInvalidateHTF(id) {
+const pair = this.pairs.find(p => p.id === id);
+if (!pair || !pair.anchorHTF) {
+this.showToast('No active HTF anchor to invalidate', 'warning');
+return;
+}
+this.armAudio(false);
+const ds = this.datasets[id];
+const step = ds.step;
+const dir = pair.anchorHTF.direction;
+const inv = Number(pair.anchorHTF.invalidationLevel);
+
+ds.clockMs += 24 * 3600 * 1000;
+const closedTime = new Date(ds.clockMs).toISOString();
+const nextTime = new Date(ds.clockMs + 24 * 3600 * 1000).toISOString();
+
+const breachClose = dir === 'BEARISH'
+? +(inv + step * 0.5).toFixed(5)
+: +(inv - step * 0.5).toFixed(5);
+
+ds.htf[0] = {
+datetime: closedTime,
+open: inv,
+high: Math.max(inv, breachClose),
+low: Math.min(inv, breachClose),
+close: breachClose
+};
+ds.htf.unshift({ datetime: nextTime, open: breachClose, high: breachClose, low: breachClose, close: breachClose });
+ds.currentPrice = breachClose;
+
+this.evaluatePair(pair, true, true, true);
+this.savePairs();
+this.renderCards();
+this.showToast(`${pair.symbol} HTF invalidation breached & reset`, 'warning');
+}
+
+toggleSettingsModal(open) {
+const modal = document.getElementById('settingsModal');
+if (typeof open === 'boolean') {
+modal.classList.toggle('open', open);
+} else {
+modal.classList.toggle('open');
+}
+}
+
+showToast(message, tone = 'info') {
+const wrap = document.getElementById('toastWrap');
+const box = document.getElementById('toastBox');
+const icon = document.getElementById('toastIcon');
+const text = document.getElementById('toastMessage');
+
+if (tone === 'success') {
+box.style.borderColor = 'rgba(52, 211, 153, 0.6)';
+icon.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>';
+} else if (tone === 'warning') {
+box.style.borderColor = 'rgba(251, 191, 36, 0.6)';
+icon.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.5"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>';
+} else {
+box.style.borderColor = 'rgba(56, 189, 248, 0.6)';
+icon.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>';
+}
+
+text.textContent = message;
+wrap.classList.add('visible');
+
+clearTimeout(this.toastTimer);
+this.toastTimer = setTimeout(() => {
+wrap.classList.remove('visible');
+}, 2800);
+}
+
+renderAll() {
+this.renderCards();
+this.renderLogs();
+}
+
+renderCards() {
+const container = document.getElementById('cardsContainer');
+if (!this.pairs.length) {
+container.innerHTML = `
+<div class="pair-card" style="text-align:center; padding: 24px 14px;">
+<div style="font-size:13px; font-weight:700; color:#cbd5e1;">No trading pairs in watchlist</div>
+<div style="font-size:11px; color:#64748b; margin-top:4px;">Tap a quick-add pair above or enter a custom pair.</div>
+</div>
+`;
+return;
+}
+
+container.innerHTML = this.pairs.map(pair => {
+const anchor = pair.anchorHTF;
+const isBull = anchor?.direction === 'BULLISH';
+const isBear = anchor?.direction === 'BEARISH';
+const isAligned = pair.status === 'ALIGNED';
+const periods = Number(anchor?.periodsElapsed) || 1;
+
+let statusBadge = `<span class="status-pill status-waiting">WAITING LTF PULLBACK</span>`;
+if (isAligned) {
+statusBadge = `<span class="status-pill status-aligned"><span class="live-dot"></span>ALIGNED</span>`;
+} else if (pair.status === 'PULLBACK_READY') {
+statusBadge = `<span class="status-pill status-pullback">PULLBACK SET</span>`;
+} else if (pair.status === 'INVALIDATED') {
+statusBadge = `<span class="status-pill status-invalidated">INVALIDATED</span>`;
+}
+
+const periodBadge = anchor
+? periods > 1
+? `<span class="persist-tag">PERSISTENT • PERIOD ${periods}</span>`
+: `<span class="anchor-tag">ANCHOR P1</span>`
+: '';
+
+const biasHtml = isBull
+? `<span class="bull-text">BULLISH</span>`
+: isBear
+? `<span class="bear-text">BEARISH</span>`
+: `<span class="muted-text">NONE</span>`;
+
+const invLabel = isBull
+? 'HTF Invalidation (Anchor Low)'
+: isBear
+? 'HTF Invalidation (Anchor High)'
+: 'HTF Invalidation';
+
+const invValueHtml = anchor
+? `<span class="${isBull ? 'bull-text' : 'bear-text'}">${this.formatPrice(anchor.invalidationLevel, pair.symbol)}</span>`
+: `<span class="muted-text">—</span>`;
+
+const refLabel = isBull
+? 'LTF Ref (Pullback High)'
+: isBear
+? 'LTF Ref (Pullback Low)'
+: 'LTF Ref Level';
+
+const refValueHtml = pair.referenceLevel !== null
+? `<span class="${isAligned ? 'bull-text' : 'sky-text'}">${this.formatPrice(pair.referenceLevel, pair.symbol)}</span>`
+: `<span class="muted-text">No pullback candle yet</span>`;
+
+return `
+<article class="pair-card ${isAligned ? 'is-aligned' : ''}">
+<div class="card-top">
+<div>
+<div class="symbol-row">
+<h2 class="symbol-title">${this.escapeHtml(pair.symbol)}</h2>
+${statusBadge}
+</div>
+<div class="price-row">
+<span>${this.formatPrice(pair.currentPrice, pair.symbol)}</span>
+${pair.lastScan ? `<span style="font-size:10px; color:#64748b;">• ${this.escapeHtml(pair.lastScan)}</span>` : ''}
+</div>
+</div>
+
+<div class="card-right-controls">
+<button type="button" class="switch-btn ${pair.alertsEnabled ? 'on' : 'off'}"
+onclick="radarApp.togglePairAlerts('${pair.id}')"
+title="${pair.alertsEnabled ? 'Alerts On' : 'Alerts Off'}"
+aria-label="Toggle alerts for ${this.escapeHtml(pair.symbol)}">
+<span class="switch-knob"></span>
+</button>
+
+<button type="button" class="delete-btn"
+onclick="radarApp.deletePair('${pair.id}')"
+title="Remove Pair"
+aria-label="Remove ${this.escapeHtml(pair.symbol)}">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 6h18"></path>
+<path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+<path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+</svg>
+</button>
+</div>
+</div>
+
+<div class="card-selectors">
+<select class="select-input" onchange="radarApp.setTimeframe('${pair.id}', this.value)" aria-label="Timeframe pair for ${this.escapeHtml(pair.symbol)}">
+<option value="Monthly / Weekly" ${pair.timeframe === 'Monthly / Weekly' ? 'selected' : ''}>Monthly / Weekly</option>
+<option value="Weekly / Daily" ${pair.timeframe === 'Weekly / Daily' ? 'selected' : ''}>Weekly / Daily</option>
+<option value="Daily / 4H" ${pair.timeframe === 'Daily / 4H' ? 'selected' : ''}>Daily / 4H</option>
+</select>
+
+<div class="mode-switch" role="group" aria-label="Execution trigger mode">
+<button type="button" class="mode-btn ${pair.triggerMode === 'WICK' ? 'active' : ''}"
+onclick="radarApp.setTriggerMode('${pair.id}', 'WICK')">Wick Break</button>
+<button type="button" class="mode-btn ${pair.triggerMode === 'CLOSE' ? 'active' : ''}"
+onclick="radarApp.setTriggerMode('${pair.id}', 'CLOSE')">Candle Close</button>
+</div>
+</div>
+
+<div class="telemetry-box">
+<div class="telemetry-row">
+<span class="telemetry-label">Active HTF Bias</span>
+<div class="telemetry-right">
+${periodBadge}
+${biasHtml}
+</div>
+</div>
+
+<div class="telemetry-row">
+<span class="telemetry-label">${invLabel}</span>
+<div class="telemetry-right">${invValueHtml}</div>
+</div>
+
+<div class="telemetry-row">
+<span class="telemetry-label">${refLabel}</span>
+<div class="telemetry-right">${refValueHtml}</div>
+</div>
+</div>
+
+${this.simMode ? `
+<div class="sim-panel">
+<div class="sim-title">Simulator Controls</div>
+<div class="sim-grid">
+<button type="button" class="sim-action sim-bull" onclick="radarApp.simCloseHTF('${pair.id}', 'BULLISH')">HTF Close Bullish</button>
+<button type="button" class="sim-action sim-bear" onclick="radarApp.simCloseHTF('${pair.id}', 'BEARISH')">HTF Close Bearish</button>
+<button type="button" class="sim-action sim-persist span-2" onclick="radarApp.simNextHTFPeriodKeepBias('${pair.id}')">Next HTF Period (Keep Bias)</button>
+<button type="button" class="sim-action sim-pullback" onclick="radarApp.simPullbackLTF('${pair.id}')">LTF Pullback Close</button>
+<button type="button" class="sim-action sim-align" onclick="radarApp.simBreakReference('${pair.id}')">Break Ref (Align)</button>
+<button type="button" class="sim-action sim-bear span-2" onclick="radarApp.simInvalidateHTF('${pair.id}')">Break HTF Invalidation (Reset)</button>
+</div>
+</div>
+` : ''}
+</article>
+`;
+}).join('');
+}
+
+renderLogs() {
+const list = document.getElementById('logList');
+const badge = document.getElementById('logCountBadge');
+badge.textContent = String(this.logs.length);
+
+if (!this.logs.length) {
+list.innerHTML = `<div style="padding: 18px 14px; text-align:center; font-size:11px; color:#64748b;">No radar activity yet.</div>`;
+return;
+}
+
+const getTagStyle = (type) => {
+if (type === 'ALIGNED') return 'background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(52,211,153,0.4);';
+if (type === 'PERSIST') return 'background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(251,191,36,0.4);';
+if (type === 'INVALIDATED' || type === 'ERROR') return 'background: rgba(244,63,94,0.16); color: #fb7185; border: 1px solid rgba(251,113,133,0.4);';
+if (type === 'BIAS_SET' || type === 'TELEGRAM' || type === 'AUDIO') return 'background: rgba(56,189,248,0.16); color: #38bdf8; border: 1px solid rgba(56,189,248,0.4);';
+return 'background: rgba(148,163,184,0.14); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.25);';
+};
+
+list.innerHTML = this.logs.map(item => `
+<div class="log-item">
+<span class="log-time">${this.escapeHtml(item.time)}</span>
+<div style="min-width:0; flex:1;">
+<div style="display:flex; align-items:center; gap:6px; margin-bottom:2px;">
+<span class="log-tag" style="${getTagStyle(item.type)}">${this.escapeHtml(item.type)}</span>
+<span class="font-mono" style="font-size:11px; font-weight:700; color:#e2e8f0;">${this.escapeHtml(item.symbol)}</span>
+</div>
+<div style="color:#94a3b8; word-break:break-word;">${this.escapeHtml(item.text)}</div>
+</div>
+</div>
+`).join('');
+}
+}
+
+const radarApp = new EmpireConfluenceRadar();
+</script>
 </body>
 </html>
