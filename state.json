@@ -1,26 +1,26 @@
 {
   "XAUUSD": {
-    "htfBias": "BULLISH",
-    "anchorCandleTime": "2026-12-12",
-    "anchorInvalidationLevel": 3717.53548,
+    "htfBias": "BEARISH",
+    "anchorCandleTime": "2026-12-14",
+    "anchorInvalidationLevel": 3749.84553,
     "pullbackEstablished": true,
-    "pullbackCandleTime": "2026-12-14 23:00:00",
-    "referenceLevel": 3717.33393,
-    "lastAlertKey": "XAUUSD|BULLISH|2026-12-12|2026-12-14 03:00:00|3730.35243|wick",
-    "lastCheckedAt": "2026-12-14T19:21:13.249Z",
-    "lastLtfCandleTime": "2026-12-14 23:00:00",
-    "aligned": false
+    "pullbackCandleTime": "2026-12-14 07:00:00",
+    "referenceLevel": 3727.93043,
+    "lastAlertKey": "XAUUSD|BEARISH|2026-12-14|2026-12-14 07:00:00|3727.93043|wick",
+    "lastCheckedAt": "2026-12-14T20:51:41.873Z",
+    "lastLtfCandleTime": "2026-12-15 03:00:00",
+    "aligned": true
   },
   "ETHUSD": {
     "htfBias": "BULLISH",
     "anchorCandleTime": "2026-12-13",
     "anchorInvalidationLevel": 1457.99,
     "pullbackEstablished": true,
-    "pullbackCandleTime": "2026-12-14 08:00:00",
-    "referenceLevel": 1490.31,
+    "pullbackCandleTime": "2026-12-14 16:00:00",
+    "referenceLevel": 1465.78,
     "lastAlertKey": "ETHUSD|BULLISH|2026-12-13|2026-12-13 20:00:00|1482.42|wick",
-    "lastCheckedAt": "2026-12-14T19:21:13.322Z",
-    "lastLtfCandleTime": "2026-12-14 12:00:00",
+    "lastCheckedAt": "2026-12-14T20:51:42.601Z",
+    "lastLtfCandleTime": "2026-12-14 16:00:00",
     "aligned": false
   },
   "BTCUSD": {
@@ -28,11 +28,11 @@
     "anchorCandleTime": "2026-12-12",
     "anchorInvalidationLevel": 46941.81,
     "pullbackEstablished": true,
-    "pullbackCandleTime": "2026-12-14 08:00:00",
-    "referenceLevel": 47406.68,
+    "pullbackCandleTime": "2026-12-14 16:00:00",
+    "referenceLevel": 47273.22,
     "lastAlertKey": "BTCUSD|BULLISH|2026-12-12|2026-12-12 20:00:00|48165.78|wick",
-    "lastCheckedAt": "2026-12-14T19:21:13.373Z",
-    "lastLtfCandleTime": "2026-12-14 12:00:00",
+    "lastCheckedAt": "2026-12-14T20:51:42.687Z",
+    "lastLtfCandleTime": "2026-12-14 16:00:00",
     "aligned": false
   }
 }
