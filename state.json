@@ -7,32 +7,32 @@
     "pullbackCandleTime": "2026-12-14 07:00:00",
     "referenceLevel": 3727.93043,
     "lastAlertKey": "XAUUSD|BEARISH|2026-12-14|2026-12-14 07:00:00|3727.93043|wick",
-    "lastCheckedAt": "2026-12-14T23:24:50.135Z",
-    "lastLtfCandleTime": "2026-12-15 03:00:00",
+    "lastCheckedAt": "2026-12-15T00:44:03.821Z",
+    "lastLtfCandleTime": "2026-12-15 07:00:00",
     "aligned": true
   },
   "ETHUSD": {
-    "htfBias": "BULLISH",
-    "anchorCandleTime": "2026-12-13",
-    "anchorInvalidationLevel": 1457.99,
+    "htfBias": "BEARISH",
+    "anchorCandleTime": "2026-12-14",
+    "anchorInvalidationLevel": 1490.31,
     "pullbackEstablished": true,
-    "pullbackCandleTime": "2026-12-14 16:00:00",
-    "referenceLevel": 1465.78,
-    "lastAlertKey": "ETHUSD|BULLISH|2026-12-13|2026-12-13 20:00:00|1482.42|wick",
-    "lastCheckedAt": "2026-12-14T23:24:50.532Z",
-    "lastLtfCandleTime": "2026-12-14 16:00:00",
-    "aligned": false
+    "pullbackCandleTime": "2026-12-14 12:00:00",
+    "referenceLevel": 1445.07,
+    "lastAlertKey": "ETHUSD|BEARISH|2026-12-14|2026-12-14 12:00:00|1445.07|wick",
+    "lastCheckedAt": "2026-12-15T00:44:04.161Z",
+    "lastLtfCandleTime": "2026-12-14 20:00:00",
+    "aligned": true
   },
   "BTCUSD": {
-    "htfBias": "BULLISH",
-    "anchorCandleTime": "2026-12-12",
-    "anchorInvalidationLevel": 46941.81,
+    "htfBias": "BEARISH",
+    "anchorCandleTime": "2026-12-14",
+    "anchorInvalidationLevel": 48031.87,
     "pullbackEstablished": true,
-    "pullbackCandleTime": "2026-12-14 16:00:00",
-    "referenceLevel": 47273.22,
-    "lastAlertKey": "BTCUSD|BULLISH|2026-12-12|2026-12-12 20:00:00|48165.78|wick",
-    "lastCheckedAt": "2026-12-14T23:24:50.771Z",
-    "lastLtfCandleTime": "2026-12-14 16:00:00",
-    "aligned": false
+    "pullbackCandleTime": "2026-12-14 12:00:00",
+    "referenceLevel": 46600,
+    "lastAlertKey": "BTCUSD|BEARISH|2026-12-14|2026-12-14 12:00:00|46600|wick",
+    "lastCheckedAt": "2026-12-15T00:44:05.079Z",
+    "lastLtfCandleTime": "2026-12-14 20:00:00",
+    "aligned": true
   }
 }
