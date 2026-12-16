@@ -1,38 +1,38 @@
 {
   "XAUUSD": {
     "htfBias": "BEARISH",
-    "anchorCandleTime": "2026-12-14",
-    "anchorInvalidationLevel": 3749.84553,
+    "anchorCandleTime": "2026-12-16",
+    "anchorInvalidationLevel": 3704.23999,
     "pullbackEstablished": true,
-    "pullbackCandleTime": "2026-12-16 03:00:00",
-    "referenceLevel": 3691.94418,
+    "pullbackCandleTime": "2026-12-17 03:00:00",
+    "referenceLevel": 3613.8918,
     "lastAlertKey": "XAUUSD|BEARISH|2026-12-14|2026-12-16 03:00:00|3691.94418|wick",
-    "lastCheckedAt": "2026-12-16T19:14:32.898Z",
-    "lastLtfCandleTime": "2026-12-16 23:00:00",
-    "aligned": true
+    "lastCheckedAt": "2026-12-16T20:01:39.190Z",
+    "lastLtfCandleTime": "2026-12-17 03:00:00",
+    "aligned": false
   },
   "ETHUSD": {
     "htfBias": "BEARISH",
     "anchorCandleTime": "2026-12-15",
     "anchorInvalidationLevel": 1422.93,
     "pullbackEstablished": true,
-    "pullbackCandleTime": "2026-12-16 00:00:00",
-    "referenceLevel": 1376.17,
+    "pullbackCandleTime": "2026-12-16 16:00:00",
+    "referenceLevel": 1304.55,
     "lastAlertKey": "ETHUSD|BEARISH|2026-12-15|2026-12-16 00:00:00|1376.17|wick",
-    "lastCheckedAt": "2026-12-16T19:14:33.187Z",
-    "lastLtfCandleTime": "2026-12-16 12:00:00",
-    "aligned": true
+    "lastCheckedAt": "2026-12-16T20:01:39.907Z",
+    "lastLtfCandleTime": "2026-12-16 16:00:00",
+    "aligned": false
   },
   "BTCUSD": {
     "htfBias": "BEARISH",
     "anchorCandleTime": "2026-12-15",
     "anchorInvalidationLevel": 46185.45,
     "pullbackEstablished": true,
-    "pullbackCandleTime": "2026-12-16 00:00:00",
-    "referenceLevel": 44127.26,
+    "pullbackCandleTime": "2026-12-16 16:00:00",
+    "referenceLevel": 42507,
     "lastAlertKey": "BTCUSD|BEARISH|2026-12-15|2026-12-16 00:00:00|44127.26|wick",
-    "lastCheckedAt": "2026-12-16T19:14:33.332Z",
-    "lastLtfCandleTime": "2026-12-16 12:00:00",
-    "aligned": true
+    "lastCheckedAt": "2026-12-16T20:01:40.296Z",
+    "lastLtfCandleTime": "2026-12-16 16:00:00",
+    "aligned": false
   }
 }
