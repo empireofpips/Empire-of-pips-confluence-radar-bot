@@ -1,14 +1,14 @@
 {
   "XAUUSD": {
-    "htfBias": "BEARISH",
-    "anchorCandleTime": "2026-12-16",
-    "anchorInvalidationLevel": 3704.23999,
+    "htfBias": "BULLISH",
+    "anchorCandleTime": "2026-12-17",
+    "anchorInvalidationLevel": 3642.83902,
     "pullbackEstablished": true,
-    "pullbackCandleTime": "2026-12-17 15:00:00",
-    "referenceLevel": 3673.02194,
-    "lastAlertKey": "XAUUSD|BEARISH|2026-12-16|2026-12-17 15:00:00|3673.02194|wick",
-    "lastCheckedAt": "2026-12-17T19:18:54.119Z",
-    "lastLtfCandleTime": "2026-12-17 23:00:00",
+    "pullbackCandleTime": "2026-12-17 23:00:00",
+    "referenceLevel": 3697.67786,
+    "lastAlertKey": "XAUUSD|BULLISH|2026-12-17|2026-12-17 23:00:00|3697.67786|wick",
+    "lastCheckedAt": "2026-12-17T20:01:48.758Z",
+    "lastLtfCandleTime": "2026-12-18 03:00:00",
     "aligned": true
   },
   "ETHUSD": {
@@ -16,11 +16,11 @@
     "anchorCandleTime": "2026-12-16",
     "anchorInvalidationLevel": 1414.79,
     "pullbackEstablished": true,
-    "pullbackCandleTime": "2026-12-17 12:00:00",
-    "referenceLevel": 1433.03,
+    "pullbackCandleTime": "2026-12-17 16:00:00",
+    "referenceLevel": 1464.75,
     "lastAlertKey": "ETHUSD|BEARISH|2026-12-15|2026-12-16 00:00:00|1376.17|wick",
-    "lastCheckedAt": "2026-12-17T19:18:54.469Z",
-    "lastLtfCandleTime": "2026-12-17 12:00:00",
+    "lastCheckedAt": "2026-12-17T20:01:49.925Z",
+    "lastLtfCandleTime": "2026-12-17 16:00:00",
     "aligned": false
   },
   "BTCUSD": {
@@ -28,11 +28,11 @@
     "anchorCandleTime": "2026-12-16",
     "anchorInvalidationLevel": 45239.99,
     "pullbackEstablished": true,
-    "pullbackCandleTime": "2026-12-17 08:00:00",
-    "referenceLevel": 44795.89,
+    "pullbackCandleTime": "2026-12-17 16:00:00",
+    "referenceLevel": 45476.7,
     "lastAlertKey": "BTCUSD|BEARISH|2026-12-15|2026-12-16 00:00:00|44127.26|wick",
-    "lastCheckedAt": "2026-12-17T19:18:54.666Z",
-    "lastLtfCandleTime": "2026-12-17 12:00:00",
+    "lastCheckedAt": "2026-12-17T20:01:50.396Z",
+    "lastLtfCandleTime": "2026-12-17 16:00:00",
     "aligned": false
   }
 }
