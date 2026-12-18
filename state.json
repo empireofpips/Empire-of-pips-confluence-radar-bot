@@ -7,7 +7,7 @@
     "pullbackCandleTime": "2026-12-18 15:00:00",
     "referenceLevel": 3679.7174,
     "lastAlertKey": "XAUUSD|BULLISH|2026-12-17|2026-12-17 23:00:00|3697.67786|wick",
-    "lastCheckedAt": "2026-12-18T09:42:33.768Z",
+    "lastCheckedAt": "2026-12-18T10:39:40.241Z",
     "lastLtfCandleTime": "2026-12-18 15:00:00",
     "aligned": false
   },
@@ -19,7 +19,7 @@
     "pullbackCandleTime": "2026-12-18 00:00:00",
     "referenceLevel": 1459.44,
     "lastAlertKey": null,
-    "lastCheckedAt": "2026-12-18T09:42:33.844Z",
+    "lastCheckedAt": "2026-12-18T10:39:40.554Z",
     "lastLtfCandleTime": "2026-12-18 04:00:00",
     "aligned": false
   },
@@ -31,7 +31,7 @@
     "pullbackCandleTime": "2026-12-18 00:00:00",
     "referenceLevel": 45534.3,
     "lastAlertKey": null,
-    "lastCheckedAt": "2026-12-18T09:42:33.889Z",
+    "lastCheckedAt": "2026-12-18T10:39:40.781Z",
     "lastLtfCandleTime": "2026-12-18 04:00:00",
     "aligned": false
   }
