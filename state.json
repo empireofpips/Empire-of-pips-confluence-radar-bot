@@ -4,11 +4,11 @@
     "anchorCandleTime": "2026-12-28",
     "anchorInvalidationLevel": 3642.90898,
     "pullbackEstablished": true,
-    "pullbackCandleTime": "2026-12-29 11:00:00",
-    "referenceLevel": 3595.57026,
+    "pullbackCandleTime": "2026-12-29 15:00:00",
+    "referenceLevel": 3602.37458,
     "lastAlertKey": "XAUUSD|BEARISH|2026-12-28|2026-12-28 19:00:00|3595.67541|wick",
-    "lastCheckedAt": "2026-12-29T07:11:08.878Z",
-    "lastLtfCandleTime": "2026-12-29 11:00:00",
+    "lastCheckedAt": "2026-12-29T08:29:13.975Z",
+    "lastLtfCandleTime": "2026-12-29 15:00:00",
     "aligned": false
   },
   "ETHUSD": {
@@ -18,10 +18,10 @@
     "pullbackEstablished": true,
     "pullbackCandleTime": "2026-12-29 00:00:00",
     "referenceLevel": 1565.87,
-    "lastAlertKey": "ETHUSD|BEARISH|2026-12-27|2026-12-27 16:00:00|1594.05|wick",
-    "lastCheckedAt": "2026-12-29T07:11:09.063Z",
-    "lastLtfCandleTime": "2026-12-29 00:00:00",
-    "aligned": false
+    "lastAlertKey": "ETHUSD|BEARISH|2026-12-28|2026-12-29 00:00:00|1565.87|wick",
+    "lastCheckedAt": "2026-12-29T08:29:14.048Z",
+    "lastLtfCandleTime": "2026-12-29 04:00:00",
+    "aligned": true
   },
   "BTCUSD": {
     "htfBias": "BEARISH",
@@ -30,9 +30,9 @@
     "pullbackEstablished": true,
     "pullbackCandleTime": "2026-12-29 00:00:00",
     "referenceLevel": 48717.28,
-    "lastAlertKey": "BTCUSD|BEARISH|2026-12-27|2026-12-27 16:00:00|49836.16|wick",
-    "lastCheckedAt": "2026-12-29T07:11:09.174Z",
-    "lastLtfCandleTime": "2026-12-29 00:00:00",
-    "aligned": false
+    "lastAlertKey": "BTCUSD|BEARISH|2026-12-28|2026-12-29 00:00:00|48717.28|wick",
+    "lastCheckedAt": "2026-12-29T08:29:14.410Z",
+    "lastLtfCandleTime": "2026-12-29 04:00:00",
+    "aligned": true
   }
 }
