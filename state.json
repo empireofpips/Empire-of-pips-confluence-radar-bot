@@ -7,7 +7,7 @@
     "pullbackCandleTime": "2026-12-31 11:00:00",
     "referenceLevel": 3509.26446,
     "lastAlertKey": "XAUUSD|BEARISH|2026-12-30|2026-12-30 23:00:00|3521.38519|wick",
-    "lastCheckedAt": "2026-12-31T13:31:42.742Z",
+    "lastCheckedAt": "2026-12-31T14:49:15.474Z",
     "lastLtfCandleTime": "2026-12-31 19:00:00",
     "aligned": false
   },
@@ -19,7 +19,7 @@
     "pullbackCandleTime": "2026-12-31 08:00:00",
     "referenceLevel": 1647.56,
     "lastAlertKey": "ETHUSD|BULLISH|2026-12-30|2026-12-30 16:00:00|1579.49|wick",
-    "lastCheckedAt": "2026-12-31T13:31:43.064Z",
+    "lastCheckedAt": "2026-12-31T14:49:15.777Z",
     "lastLtfCandleTime": "2026-12-31 08:00:00",
     "aligned": false
   },
@@ -31,7 +31,7 @@
     "pullbackCandleTime": "2026-12-31 08:00:00",
     "referenceLevel": 51305.24,
     "lastAlertKey": "BTCUSD|BULLISH|2026-12-30|2026-12-30 16:00:00|48962.51|wick",
-    "lastCheckedAt": "2026-12-31T13:31:43.249Z",
+    "lastCheckedAt": "2026-12-31T14:49:15.971Z",
     "lastLtfCandleTime": "2026-12-31 08:00:00",
     "aligned": false
   }
